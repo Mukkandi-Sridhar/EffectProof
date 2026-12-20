@@ -1,0 +1,48 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Tickets API (example)", "version": "1.0"},
+  "paths": {
+    "/tickets/{ticket_id}": {
+      "get": {
+        "operationId": "get_ticket",
+        "parameters": [{"name": "ticket_id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Ticket"}}}}}
+      },
+      "patch": {
+        "operationId": "update_ticket_status",
+        "parameters": [{"name": "ticket_id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"content": {"application/json": {"schema": {
+          "type": "object", "required": ["status"],
+          "properties": {"status": {"type": "string", "enum": ["open", "pending", "resolved"]}}}}}},
+        "responses": {"200": {"content": {"application/json": {"schema": {
+          "type": "object", "properties": {"status": {"type": "string"}, "ticket_id": {"type": "string"}}}}}}}
+      }
+    },
+    "/tickets/{ticket_id}/comments": {
+      "post": {
+        "operationId": "add_comment",
+        "parameters": [{"name": "ticket_id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"content": {"application/json": {"schema": {
+          "type": "object", "required": ["body"], "properties": {"body": {"type": "string"}}}}}},
+        "responses": {"201": {"content": {"application/json": {"schema": {
+          "type": "object", "properties": {"status": {"type": "string"}}}}}}}
+      }
+    },
+    "/notifications": {
+      "post": {
+        "operationId": "send_notification",
+        "requestBody": {"content": {"application/json": {"schema": {
+          "type": "object", "properties": {"message": {"type": "string"}}}}}},
+        "responses": {"202": {"description": "queued"}}
+      }
+    }
+  },
+  "components": {"schemas": {"Ticket": {
+    "type": "object",
+    "properties": {
+      "ticket_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["open", "pending", "resolved", "closed"]},
+      "assignee": {"type": ["string", "null"]},
+      "comments": {"type": "array", "items": {"type": "object", "properties": {"body": {"type": "string"}}}}
+    }}}}
+}

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "effectproof"
+version = "0.1.0"
+description = "Auto-generated write-effect verifiers for AI agents: prove a tool call really changed the system before the agent says 'done'."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mukkandi Sridhar" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["agents", "llm", "verification", "tool-use", "reliability", "mcp", "langgraph"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.3"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/Mukkandi-Sridhar/effectproof"
+
+[project.scripts]
+effectproof = "effectproof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 125
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E731", "B023", "B905"]
