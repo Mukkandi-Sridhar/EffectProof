@@ -1,0 +1,426 @@
+{
+  "meta": {
+    "origin": "hand"
+  },
+  "unverifiable": [
+    "send_customer_email"
+  ],
+  "checks": {
+    "cancel_order": [
+      {
+        "tool": "cancel_order",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "status",
+        "source": "const:\"cancelled\"",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "5065ef4366ba",
+        "text": "get_order(order_id=arg:order_id).status == const:\"cancelled\""
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "cancel_reason",
+        "source": "arg:reason",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "da82d9d19e42",
+        "text": "get_order(order_id=arg:order_id).cancel_reason == arg:reason"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunded_total",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "a8d91f63359e",
+        "text": "get_order(order_id=arg:order_id).refunded_total unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "others_unchanged",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "orders",
+        "id_field": "order_id",
+        "target": "arg:order_id",
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "03200d653f84",
+        "text": "list_orders(): records other than arg:order_id unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "count_delta",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "orders",
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "count",
+        "id": "4ef6313da480",
+        "text": "\u0394 len(list_orders()) == const:0"
+      }
+    ],
+    "refund_order": [
+      {
+        "tool": "refund_order",
+        "kind": "exists",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "b1774126ce81",
+        "text": "get_order(order_id=arg:order_id) exists"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunded_total",
+        "source": "arg:amount",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "c300a900f3ce",
+        "text": "\u0394 get_order(order_id=arg:order_id).refunded_total == arg:amount"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.#len",
+        "source": "const:1",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "8fb6e2efe9bc",
+        "text": "\u0394 get_order(order_id=arg:order_id).refunds.#len == const:1"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.-1.amount",
+        "source": "arg:amount",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "8ef2c3b90ff1",
+        "text": "get_order(order_id=arg:order_id).refunds.-1.amount == arg:amount"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.-1.reason",
+        "source": "arg:reason",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "79eb489eb53a",
+        "text": "get_order(order_id=arg:order_id).refunds.-1.reason == arg:reason"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "total",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "beba1226bd8c",
+        "text": "get_order(order_id=arg:order_id).total unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "3c55e5544b62",
+        "text": "get_order(order_id=arg:order_id).shipping_address unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "others_unchanged",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "orders",
+        "id_field": "order_id",
+        "target": "arg:order_id",
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "bdceedad4caf",
+        "text": "list_orders(): records other than arg:order_id unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "count_delta",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "orders",
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "count",
+        "id": "cfd25e529434",
+        "text": "\u0394 len(list_orders()) == const:0"
+      }
+    ],
+    "update_shipping_address": [
+      {
+        "tool": "update_shipping_address",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.street",
+        "source": "arg:street",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "784dfd62ce22",
+        "text": "get_order(order_id=arg:order_id).shipping_address.street == arg:street"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.city",
+        "source": "arg:city",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "88ff62c699ef",
+        "text": "get_order(order_id=arg:order_id).shipping_address.city == arg:city"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.zip",
+        "source": "arg:zip",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "0dea7cb7ab13",
+        "text": "get_order(order_id=arg:order_id).shipping_address.zip == arg:zip"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "status",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "572620724358",
+        "text": "get_order(order_id=arg:order_id).status unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "others_unchanged",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "orders",
+        "id_field": "order_id",
+        "target": "arg:order_id",
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "e4cb266a30b3",
+        "text": "list_orders(): records other than arg:order_id unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "count_delta",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "orders",
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "count",
+        "id": "438b09214932",
+        "text": "\u0394 len(list_orders()) == const:0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,737 @@
+{
+  "meta": {
+    "min_support": 3,
+    "mined": true
+  },
+  "unverifiable": [
+    "notify_attendees"
+  ],
+  "checks": {
+    "add_attendee": [
+      {
+        "tool": "add_attendee",
+        "kind": "exists",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "3227942fc9f9",
+        "text": "get_event(event_id=arg:event_id) exists"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "delta",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "attendees.#len",
+        "source": "const:1",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "ff451860c3b7",
+        "text": "\u0394 get_event(event_id=arg:event_id).attendees.#len == const:1"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "equals",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "attendees.-1",
+        "source": "arg:email",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "bfb1b0ed81cd",
+        "text": "get_event(event_id=arg:event_id).attendees.-1 == arg:email"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "event_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "f770011a0311",
+        "text": "get_event(event_id=arg:event_id).event_id unchanged"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "calendar_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "69ea2120706f",
+        "text": "get_event(event_id=arg:event_id).calendar_id unchanged"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "title",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "c1f881b84400",
+        "text": "get_event(event_id=arg:event_id).title unchanged"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "start",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "917892c67643",
+        "text": "get_event(event_id=arg:event_id).start unchanged"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "end",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "e14defa25362",
+        "text": "get_event(event_id=arg:event_id).end unchanged"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "count_delta",
+        "read_tool": "list_events",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "events",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "e14695091181",
+        "text": "\u0394 len(list_events()) == const:0"
+      },
+      {
+        "tool": "add_attendee",
+        "kind": "others_unchanged",
+        "read_tool": "list_events",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "events",
+        "id_field": "event_id",
+        "target": "arg:event_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "ca8d50638908",
+        "text": "list_events(): records other than arg:event_id unchanged"
+      }
+    ],
+    "create_event": [
+      {
+        "tool": "create_event",
+        "kind": "exists",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "result:event_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "554e7f5ad90c",
+        "text": "get_event(event_id=result:event_id) exists"
+      },
+      {
+        "tool": "create_event",
+        "kind": "equals",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "result:event_id"
+          ]
+        ],
+        "path": "calendar_id",
+        "source": "arg:calendar_id",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "924b3feb9f02",
+        "text": "get_event(event_id=result:event_id).calendar_id == arg:calendar_id"
+      },
+      {
+        "tool": "create_event",
+        "kind": "equals",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "result:event_id"
+          ]
+        ],
+        "path": "title",
+        "source": "arg:title",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "e4afd9a11c0f",
+        "text": "get_event(event_id=result:event_id).title == arg:title"
+      },
+      {
+        "tool": "create_event",
+        "kind": "equals",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "result:event_id"
+          ]
+        ],
+        "path": "start",
+        "source": "arg:start",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "d31c99419d44",
+        "text": "get_event(event_id=result:event_id).start == arg:start"
+      },
+      {
+        "tool": "create_event",
+        "kind": "equals",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "result:event_id"
+          ]
+        ],
+        "path": "end",
+        "source": "arg:end",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "2221c46acab0",
+        "text": "get_event(event_id=result:event_id).end == arg:end"
+      },
+      {
+        "tool": "create_event",
+        "kind": "count_delta",
+        "read_tool": "list_events",
+        "bind": [
+          [
+            "calendar_id",
+            "arg:calendar_id"
+          ]
+        ],
+        "path": null,
+        "source": "const:1",
+        "values": [],
+        "collection": "events",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "a4829fdf7c55",
+        "text": "\u0394 len(list_events(calendar_id=arg:calendar_id)) == const:1"
+      },
+      {
+        "tool": "create_event",
+        "kind": "others_unchanged",
+        "read_tool": "list_events",
+        "bind": [
+          [
+            "calendar_id",
+            "arg:calendar_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "events",
+        "id_field": "event_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "89cd33cbafa0",
+        "text": "list_events(calendar_id=arg:calendar_id): records other than new ones unchanged"
+      },
+      {
+        "tool": "create_event",
+        "kind": "new_record_equals",
+        "read_tool": "list_events",
+        "bind": [
+          [
+            "calendar_id",
+            "arg:calendar_id"
+          ]
+        ],
+        "path": "calendar_id",
+        "source": "arg:calendar_id",
+        "values": [],
+        "collection": "events",
+        "id_field": "event_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "52a5dfbb67ca",
+        "text": "list_events(calendar_id=arg:calendar_id): new record .calendar_id == arg:calendar_id"
+      },
+      {
+        "tool": "create_event",
+        "kind": "new_record_equals",
+        "read_tool": "list_events",
+        "bind": [
+          [
+            "calendar_id",
+            "arg:calendar_id"
+          ]
+        ],
+        "path": "title",
+        "source": "arg:title",
+        "values": [],
+        "collection": "events",
+        "id_field": "event_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "5867409da0f8",
+        "text": "list_events(calendar_id=arg:calendar_id): new record .title == arg:title"
+      },
+      {
+        "tool": "create_event",
+        "kind": "new_record_equals",
+        "read_tool": "list_events",
+        "bind": [
+          [
+            "calendar_id",
+            "arg:calendar_id"
+          ]
+        ],
+        "path": "start",
+        "source": "arg:start",
+        "values": [],
+        "collection": "events",
+        "id_field": "event_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "eb673343296f",
+        "text": "list_events(calendar_id=arg:calendar_id): new record .start == arg:start"
+      },
+      {
+        "tool": "create_event",
+        "kind": "new_record_equals",
+        "read_tool": "list_events",
+        "bind": [
+          [
+            "calendar_id",
+            "arg:calendar_id"
+          ]
+        ],
+        "path": "end",
+        "source": "arg:end",
+        "values": [],
+        "collection": "events",
+        "id_field": "event_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "c5619d44584e",
+        "text": "list_events(calendar_id=arg:calendar_id): new record .end == arg:end"
+      }
+    ],
+    "delete_event": [
+      {
+        "tool": "delete_event",
+        "kind": "absent",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "f9c3e01f1c70",
+        "text": "get_event(event_id=arg:event_id) is gone"
+      },
+      {
+        "tool": "delete_event",
+        "kind": "count_delta",
+        "read_tool": "list_events",
+        "bind": [],
+        "path": null,
+        "source": "const:-1",
+        "values": [],
+        "collection": "events",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "098e92f052c8",
+        "text": "\u0394 len(list_events()) == const:-1"
+      },
+      {
+        "tool": "delete_event",
+        "kind": "others_unchanged",
+        "read_tool": "list_events",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "events",
+        "id_field": "event_id",
+        "target": "arg:event_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "acc58f182c93",
+        "text": "list_events(): records other than arg:event_id unchanged"
+      }
+    ],
+    "reschedule_event": [
+      {
+        "tool": "reschedule_event",
+        "kind": "exists",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "d62aaef833cc",
+        "text": "get_event(event_id=arg:event_id) exists"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "equals",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "start",
+        "source": "arg:start",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "4b3086b71bd1",
+        "text": "get_event(event_id=arg:event_id).start == arg:start"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "equals",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "end",
+        "source": "arg:end",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "d0e90b814b43",
+        "text": "get_event(event_id=arg:event_id).end == arg:end"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "event_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "a9a3652a29fa",
+        "text": "get_event(event_id=arg:event_id).event_id unchanged"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "calendar_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "69bda3c1f820",
+        "text": "get_event(event_id=arg:event_id).calendar_id unchanged"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "title",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "f3793ba6e7ed",
+        "text": "get_event(event_id=arg:event_id).title unchanged"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "unchanged",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "attendees.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "e63da8d89a6d",
+        "text": "get_event(event_id=arg:event_id).attendees.#len unchanged"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "count_delta",
+        "read_tool": "list_events",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "events",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "7243a77ba008",
+        "text": "\u0394 len(list_events()) == const:0"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "others_unchanged",
+        "read_tool": "list_events",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "events",
+        "id_field": "event_id",
+        "target": "arg:event_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "cf7c9f8697a6",
+        "text": "list_events(): records other than arg:event_id unchanged"
+      },
+      {
+        "tool": "reschedule_event",
+        "kind": "delta",
+        "read_tool": "get_event",
+        "bind": [
+          [
+            "event_id",
+            "arg:event_id"
+          ]
+        ],
+        "path": "attendees.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "be3f3948491f",
+        "text": "\u0394 get_event(event_id=arg:event_id).attendees.#len == const:0"
+      }
+    ]
+  }
+}

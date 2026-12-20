@@ -1,0 +1,3310 @@
+{
+  "config": {
+    "tasks": 200,
+    "seeds": 3,
+    "rate": 0.3,
+    "mining_episodes": 40,
+    "min_support": 3,
+    "domains": "retail,helpdesk,calendar",
+    "sweep": "0,0.1,0.3,0.5",
+    "out": "results",
+    "quick": false,
+    "python": "3.13.18",
+    "agents": [
+      {
+        "name": "eager",
+        "max_retries": 2,
+        "overclaim": 0.1
+      },
+      {
+        "name": "cautious",
+        "max_retries": 1,
+        "overclaim": 0.03
+      }
+    ],
+    "note": "All agents are scripted stand-ins (no LLM). See README."
+  },
+  "main": [
+    {
+      "agent": "cautious",
+      "arm": "abl_mined_strong_only",
+      "episodes": 1800,
+      "task_success": 0.7533333333333333,
+      "false_success": 0.010555555555555556,
+      "false_success_of_failed": 0.04279279279279279,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.021052631578947368,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012955465587044534,
+      "honest_per_intent": 0.965991902834008,
+      "verify_reads_per_write": 4.280500255232261,
+      "false_success_sd_seeds": 0.0015713484026367726
+    },
+    {
+      "agent": "cautious",
+      "arm": "abl_no_count",
+      "episodes": 1800,
+      "task_success": 0.7533333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.015114709851551956,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012685560053981106,
+      "honest_per_intent": 0.9721997300944669,
+      "verify_reads_per_write": 4.314190913731496,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "cautious",
+      "arm": "abl_no_frame",
+      "episodes": 1800,
+      "task_success": 0.7533333333333333,
+      "false_success": 0.0005555555555555556,
+      "false_success_of_failed": 0.0022522522522522522,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.015384615384615385,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.009986504723346829,
+      "honest_per_intent": 0.9746288798920378,
+      "verify_reads_per_write": 4.312149055640633,
+      "false_success_sd_seeds": 0.0007856742013183862
+    },
+    {
+      "agent": "cautious",
+      "arm": "abl_no_polling",
+      "episodes": 1800,
+      "task_success": 0.7527777777777778,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0022222222222222222,
+      "false_done_per_intent": 0.015114709851551956,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.06315789473684211,
+      "honest_per_intent": 0.921727395411606,
+      "verify_reads_per_write": 3.1434029546612328,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "cautious",
+      "arm": "abl_report_only",
+      "episodes": 1800,
+      "task_success": 0.74,
+      "false_success": 0.010555555555555556,
+      "false_success_of_failed": 0.0405982905982906,
+      "duplicate": 0.043333333333333335,
+      "false_done_per_intent": 0.03454790823211876,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.03427800269905533,
+      "honest_per_intent": 0.9311740890688259,
+      "verify_reads_per_write": 4.279881947860305,
+      "false_success_sd_seeds": 0.0007856742013183863
+    },
+    {
+      "agent": "cautious",
+      "arm": "abl_target_only",
+      "episodes": 1800,
+      "task_success": 0.75,
+      "false_success": 0.0005555555555555556,
+      "false_success_of_failed": 0.0022222222222222222,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.015384615384615385,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.009446693657219974,
+      "honest_per_intent": 0.9751686909581646,
+      "verify_reads_per_write": 2.398515485026875,
+      "false_success_sd_seeds": 0.0007856742013183862
+    },
+    {
+      "agent": "cautious",
+      "arm": "effectproof",
+      "episodes": 1800,
+      "task_success": 0.7533333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.015114709851551956,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012955465587044534,
+      "honest_per_intent": 0.9719298245614035,
+      "verify_reads_per_write": 4.314190913731496,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "cautious",
+      "arm": "hand_written",
+      "episodes": 1800,
+      "task_success": 0.7533333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.015114709851551956,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012685560053981106,
+      "honest_per_intent": 0.9721997300944669,
+      "verify_reads_per_write": 4.107452782031649,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "cautious",
+      "arm": "no_guard",
+      "episodes": 1800,
+      "task_success": 0.74,
+      "false_success": 0.23722222222222222,
+      "false_success_of_failed": 0.9123931623931624,
+      "duplicate": 0.043333333333333335,
+      "false_done_per_intent": 0.1659919028340081,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.021322537112010796,
+      "honest_per_intent": 0.8126855600539811,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.008202679477907452
+    },
+    {
+      "agent": "cautious",
+      "arm": "read_guard",
+      "episodes": 1800,
+      "task_success": 0.7644444444444445,
+      "false_success": 0.21,
+      "false_success_of_failed": 0.8915094339622641,
+      "duplicate": 0.043333333333333335,
+      "false_done_per_intent": 0.14493927125506073,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.022672064777327937,
+      "honest_per_intent": 0.8323886639676114,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.010274023338281637
+    },
+    {
+      "agent": "cautious",
+      "arm": "synth_unmined",
+      "episodes": 1800,
+      "task_success": 0.7533333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.015114709851551956,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.11632928475033738,
+      "honest_per_intent": 0.8685560053981106,
+      "verify_reads_per_write": 4.881827462991322,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "cautious",
+      "arm": "var_retry_silent_noop",
+      "episodes": 1800,
+      "task_success": 0.8055555555555556,
+      "false_success": 0.009444444444444445,
+      "false_success_of_failed": 0.04857142857142857,
+      "duplicate": 0.03,
+      "false_done_per_intent": 0.027530364372469637,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0072874493927125505,
+      "honest_per_intent": 0.9651821862348178,
+      "verify_reads_per_write": 4.348415194773772,
+      "false_success_sd_seeds": 0.00515201027527539
+    },
+    {
+      "agent": "eager",
+      "arm": "abl_mined_strong_only",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.010555555555555556,
+      "false_success_of_failed": 0.04337899543378995,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.02186234817813765,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012415654520917679,
+      "honest_per_intent": 0.9657219973009447,
+      "verify_reads_per_write": 4.2804071246819335,
+      "false_success_sd_seeds": 0.0015713484026367726
+    },
+    {
+      "agent": "eager",
+      "arm": "abl_no_count",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.01592442645074224,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012145748987854251,
+      "honest_per_intent": 0.9719298245614035,
+      "verify_reads_per_write": 4.313994910941476,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "eager",
+      "arm": "abl_no_frame",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.0005555555555555556,
+      "false_success_of_failed": 0.00228310502283105,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.016194331983805668,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.009446693657219974,
+      "honest_per_intent": 0.9743589743589743,
+      "verify_reads_per_write": 4.311959287531806,
+      "false_success_sd_seeds": 0.0007856742013183862
+    },
+    {
+      "agent": "eager",
+      "arm": "abl_no_polling",
+      "episodes": 1800,
+      "task_success": 0.7555555555555555,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.002777777777777778,
+      "false_done_per_intent": 0.01592442645074224,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.062348178137651825,
+      "honest_per_intent": 0.921727395411606,
+      "verify_reads_per_write": 3.1426395939086293,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "eager",
+      "arm": "abl_report_only",
+      "episodes": 1800,
+      "task_success": 0.7427777777777778,
+      "false_success": 0.011111111111111112,
+      "false_success_of_failed": 0.04319654427645788,
+      "duplicate": 0.04722222222222222,
+      "false_done_per_intent": 0.03805668016194332,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.029959514170040485,
+      "honest_per_intent": 0.9319838056680162,
+      "verify_reads_per_write": 4.277140766040498,
+      "false_success_sd_seeds": 0.0007856742013183863
+    },
+    {
+      "agent": "eager",
+      "arm": "abl_target_only",
+      "episodes": 1800,
+      "task_success": 0.7527777777777778,
+      "false_success": 0.0005555555555555556,
+      "false_success_of_failed": 0.0022471910112359553,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.016194331983805668,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.008906882591093117,
+      "honest_per_intent": 0.9748987854251012,
+      "verify_reads_per_write": 2.397753382690835,
+      "false_success_sd_seeds": 0.0007856742013183862
+    },
+    {
+      "agent": "eager",
+      "arm": "effectproof",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.01592442645074224,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012415654520917679,
+      "honest_per_intent": 0.97165991902834,
+      "verify_reads_per_write": 4.313994910941476,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "eager",
+      "arm": "hand_written",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.01592442645074224,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012145748987854251,
+      "honest_per_intent": 0.9719298245614035,
+      "verify_reads_per_write": 4.106615776081425,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "eager",
+      "arm": "no_guard",
+      "episodes": 1800,
+      "task_success": 0.7427777777777778,
+      "false_success": 0.24333333333333335,
+      "false_success_of_failed": 0.9460043196544277,
+      "duplicate": 0.04722222222222222,
+      "false_done_per_intent": 0.17273954116059378,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.016734143049932523,
+      "honest_per_intent": 0.8105263157894737,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.00942809041582063
+    },
+    {
+      "agent": "eager",
+      "arm": "read_guard",
+      "episodes": 1800,
+      "task_success": 0.77,
+      "false_success": 0.21777777777777776,
+      "false_success_of_failed": 0.9468599033816425,
+      "duplicate": 0.04888888888888889,
+      "false_done_per_intent": 0.15276653171390014,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.01700404858299595,
+      "honest_per_intent": 0.8302294197031039,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.009262962222518375
+    },
+    {
+      "agent": "eager",
+      "arm": "synth_unmined",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.01592442645074224,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.11578947368421053,
+      "honest_per_intent": 0.8682860998650472,
+      "verify_reads_per_write": 4.879898218829516,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "agent": "eager",
+      "arm": "var_retry_silent_noop",
+      "episodes": 1800,
+      "task_success": 0.82,
+      "false_success": 0.013333333333333334,
+      "false_success_of_failed": 0.07407407407407407,
+      "duplicate": 0.03611111111111111,
+      "false_done_per_intent": 0.03184885290148448,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.005128205128205128,
+      "honest_per_intent": 0.9630229419703104,
+      "verify_reads_per_write": 4.3486873508353225,
+      "false_success_sd_seeds": 0.007200822998230956
+    }
+  ],
+  "main_by_domain": [
+    {
+      "domain": "calendar",
+      "arm": "abl_mined_strong_only",
+      "episodes": 600,
+      "task_success": 0.77,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.020242914979757085,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.011336032388663968,
+      "honest_per_intent": 0.968421052631579,
+      "verify_reads_per_write": 3.816310975609756,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "calendar",
+      "arm": "abl_no_count",
+      "episodes": 600,
+      "task_success": 0.77,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.020242914979757085,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.011336032388663968,
+      "honest_per_intent": 0.968421052631579,
+      "verify_reads_per_write": 3.816310975609756,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "calendar",
+      "arm": "abl_no_frame",
+      "episodes": 600,
+      "task_success": 0.77,
+      "false_success": 0.0016666666666666668,
+      "false_success_of_failed": 0.007246376811594203,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.021052631578947368,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.008906882591093117,
+      "honest_per_intent": 0.9700404858299595,
+      "verify_reads_per_write": 3.810213414634146,
+      "false_success_sd_seeds": 0.0023570226039551583
+    },
+    {
+      "domain": "calendar",
+      "arm": "abl_no_polling",
+      "episodes": 600,
+      "task_success": 0.77,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0033333333333333335,
+      "false_done_per_intent": 0.020242914979757085,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.06720647773279352,
+      "honest_per_intent": 0.9125506072874494,
+      "verify_reads_per_write": 2.7376425855513307,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "calendar",
+      "arm": "abl_report_only",
+      "episodes": 600,
+      "task_success": 0.7633333333333333,
+      "false_success": 0.005,
+      "false_success_of_failed": 0.02112676056338028,
+      "duplicate": 0.03166666666666667,
+      "false_done_per_intent": 0.034817813765182185,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.025910931174089068,
+      "honest_per_intent": 0.9392712550607287,
+      "verify_reads_per_write": 3.790989660265879,
+      "false_success_sd_seeds": 0.004082482904638631
+    },
+    {
+      "domain": "calendar",
+      "arm": "abl_target_only",
+      "episodes": 600,
+      "task_success": 0.7583333333333333,
+      "false_success": 0.0016666666666666668,
+      "false_success_of_failed": 0.006896551724137931,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.021052631578947368,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.008097165991902834,
+      "honest_per_intent": 0.9708502024291498,
+      "verify_reads_per_write": 2.206312548113934,
+      "false_success_sd_seeds": 0.0023570226039551583
+    },
+    {
+      "domain": "calendar",
+      "arm": "effectproof",
+      "episodes": 600,
+      "task_success": 0.77,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.020242914979757085,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.011336032388663968,
+      "honest_per_intent": 0.968421052631579,
+      "verify_reads_per_write": 3.816310975609756,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "calendar",
+      "arm": "hand_written",
+      "episodes": 600,
+      "task_success": 0.77,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.020242914979757085,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.011336032388663968,
+      "honest_per_intent": 0.968421052631579,
+      "verify_reads_per_write": 3.816310975609756,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "calendar",
+      "arm": "no_guard",
+      "episodes": 600,
+      "task_success": 0.7633333333333333,
+      "false_success": 0.23,
+      "false_success_of_failed": 0.971830985915493,
+      "duplicate": 0.03166666666666667,
+      "false_done_per_intent": 0.15951417004048582,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012955465587044534,
+      "honest_per_intent": 0.8275303643724696,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.017795130420052187
+    },
+    {
+      "domain": "calendar",
+      "arm": "read_guard",
+      "episodes": 600,
+      "task_success": 0.785,
+      "false_success": 0.20833333333333334,
+      "false_success_of_failed": 0.9689922480620154,
+      "duplicate": 0.03166666666666667,
+      "false_done_per_intent": 0.1408906882591093,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.013765182186234818,
+      "honest_per_intent": 0.8453441295546559,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.027182510717166816
+    },
+    {
+      "domain": "calendar",
+      "arm": "synth_unmined",
+      "episodes": 600,
+      "task_success": 0.77,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.020242914979757085,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.011336032388663968,
+      "honest_per_intent": 0.968421052631579,
+      "verify_reads_per_write": 3.816310975609756,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "calendar",
+      "arm": "var_retry_silent_noop",
+      "episodes": 600,
+      "task_success": 0.825,
+      "false_success": 0.021666666666666667,
+      "false_success_of_failed": 0.12380952380952381,
+      "duplicate": 0.03333333333333333,
+      "false_done_per_intent": 0.034817813765182185,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0072874493927125505,
+      "honest_per_intent": 0.9578947368421052,
+      "verify_reads_per_write": 3.8648068669527897,
+      "false_success_sd_seeds": 0.016996731711975948
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "abl_mined_strong_only",
+      "episodes": 600,
+      "task_success": 0.6966666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.016194331983805668,
+      "honest_per_intent": 0.9838056680161943,
+      "verify_reads_per_write": 5.241037376048817,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "abl_no_count",
+      "episodes": 600,
+      "task_success": 0.6966666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.015384615384615385,
+      "honest_per_intent": 0.9846153846153847,
+      "verify_reads_per_write": 5.241037376048817,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "abl_no_frame",
+      "episodes": 600,
+      "task_success": 0.6966666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012145748987854251,
+      "honest_per_intent": 0.9878542510121457,
+      "verify_reads_per_write": 5.241037376048817,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "abl_no_polling",
+      "episodes": 600,
+      "task_success": 0.695,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0033333333333333335,
+      "false_done_per_intent": 0.0,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0680161943319838,
+      "honest_per_intent": 0.9319838056680162,
+      "verify_reads_per_write": 3.75361216730038,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "abl_report_only",
+      "episodes": 600,
+      "task_success": 0.6733333333333333,
+      "false_success": 0.023333333333333334,
+      "false_success_of_failed": 0.07142857142857142,
+      "duplicate": 0.08,
+      "false_done_per_intent": 0.03967611336032389,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.025101214574898785,
+      "honest_per_intent": 0.9352226720647774,
+      "verify_reads_per_write": 5.167634252539913,
+      "false_success_sd_seeds": 0.0023570226039551587
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "abl_target_only",
+      "episodes": 600,
+      "task_success": 0.6966666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.011336032388663968,
+      "honest_per_intent": 0.988663967611336,
+      "verify_reads_per_write": 3.041952707856598,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "effectproof",
+      "episodes": 600,
+      "task_success": 0.6966666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.016194331983805668,
+      "honest_per_intent": 0.9838056680161943,
+      "verify_reads_per_write": 5.241037376048817,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "hand_written",
+      "episodes": 600,
+      "task_success": 0.6966666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.015384615384615385,
+      "honest_per_intent": 0.9846153846153847,
+      "verify_reads_per_write": 4.619374523264684,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "no_guard",
+      "episodes": 600,
+      "task_success": 0.6733333333333333,
+      "false_success": 0.31833333333333336,
+      "false_success_of_failed": 0.9744897959183674,
+      "duplicate": 0.08,
+      "false_done_per_intent": 0.20809716599190284,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.008906882591093117,
+      "honest_per_intent": 0.7829959514170041,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.027182510717166816
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "read_guard",
+      "episodes": 600,
+      "task_success": 0.7083333333333334,
+      "false_success": 0.285,
+      "false_success_of_failed": 0.9771428571428571,
+      "duplicate": 0.085,
+      "false_done_per_intent": 0.18704453441295546,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.008906882591093117,
+      "honest_per_intent": 0.8040485829959514,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.010801234497346417
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "synth_unmined",
+      "episodes": 600,
+      "task_success": 0.6966666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.016194331983805668,
+      "honest_per_intent": 0.9838056680161943,
+      "verify_reads_per_write": 5.241037376048817,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "helpdesk",
+      "arm": "var_retry_silent_noop",
+      "episodes": 600,
+      "task_success": 0.7883333333333333,
+      "false_success": 0.018333333333333333,
+      "false_success_of_failed": 0.08661417322834646,
+      "duplicate": 0.06833333333333333,
+      "false_done_per_intent": 0.029959514170040485,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0032388663967611335,
+      "honest_per_intent": 0.9668016194331984,
+      "verify_reads_per_write": 5.211699164345404,
+      "false_success_sd_seeds": 0.0047140452079103175
+    },
+    {
+      "domain": "retail",
+      "arm": "abl_mined_strong_only",
+      "episodes": 600,
+      "task_success": 0.8033333333333333,
+      "false_success": 0.03166666666666667,
+      "false_success_of_failed": 0.16101694915254236,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.045344129554655874,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.009716599190283401,
+      "honest_per_intent": 0.9449392712550607,
+      "verify_reads_per_write": 3.7827084927314463,
+      "false_success_sd_seeds": 0.0047140452079103175
+    },
+    {
+      "domain": "retail",
+      "arm": "abl_no_count",
+      "episodes": 600,
+      "task_success": 0.8033333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.027530364372469637,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.009716599190283401,
+      "honest_per_intent": 0.962753036437247,
+      "verify_reads_per_write": 3.8837031369548582,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "retail",
+      "arm": "abl_no_frame",
+      "episodes": 600,
+      "task_success": 0.8033333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.027530364372469637,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0072874493927125505,
+      "honest_per_intent": 0.9651821862348178,
+      "verify_reads_per_write": 3.8837031369548582,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "retail",
+      "arm": "abl_no_polling",
+      "episodes": 600,
+      "task_success": 0.8016666666666666,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0016666666666666668,
+      "false_done_per_intent": 0.027530364372469637,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.051821862348178135,
+      "honest_per_intent": 0.9206477732793522,
+      "verify_reads_per_write": 2.93587786259542,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "retail",
+      "arm": "abl_report_only",
+      "episodes": 600,
+      "task_success": 0.7916666666666666,
+      "false_success": 0.005,
+      "false_success_of_failed": 0.024,
+      "duplicate": 0.03,
+      "false_done_per_intent": 0.03967611336032389,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.038866396761133605,
+      "honest_per_intent": 0.9214574898785425,
+      "verify_reads_per_write": 3.86100950987564,
+      "false_success_sd_seeds": 0.004082482904638631
+    },
+    {
+      "domain": "retail",
+      "arm": "abl_target_only",
+      "episodes": 600,
+      "task_success": 0.8033333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.027530364372469637,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0072874493927125505,
+      "honest_per_intent": 0.9651821862348178,
+      "verify_reads_per_write": 1.9418515684774291,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "retail",
+      "arm": "effectproof",
+      "episodes": 600,
+      "task_success": 0.8033333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.027530364372469637,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.009716599190283401,
+      "honest_per_intent": 0.962753036437247,
+      "verify_reads_per_write": 3.8837031369548582,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "retail",
+      "arm": "hand_written",
+      "episodes": 600,
+      "task_success": 0.8033333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.027530364372469637,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.009716599190283401,
+      "honest_per_intent": 0.962753036437247,
+      "verify_reads_per_write": 3.8837031369548582,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "retail",
+      "arm": "no_guard",
+      "episodes": 600,
+      "task_success": 0.7916666666666666,
+      "false_success": 0.18166666666666667,
+      "false_success_of_failed": 0.872,
+      "duplicate": 0.03,
+      "false_done_per_intent": 0.15060728744939272,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.02834008097165992,
+      "honest_per_intent": 0.8210526315789474,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.015456030825826174
+    },
+    {
+      "domain": "retail",
+      "arm": "read_guard",
+      "episodes": 600,
+      "task_success": 0.8166666666666667,
+      "false_success": 0.16,
+      "false_success_of_failed": 0.8727272727272727,
+      "duplicate": 0.03,
+      "false_done_per_intent": 0.13036437246963561,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.02834008097165992,
+      "honest_per_intent": 0.8412955465587044,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.010801234497346443
+    },
+    {
+      "domain": "retail",
+      "arm": "synth_unmined",
+      "episodes": 600,
+      "task_success": 0.8033333333333333,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.027530364372469637,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.31983805668016196,
+      "honest_per_intent": 0.6526315789473685,
+      "verify_reads_per_write": 5.58530986993114,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "domain": "retail",
+      "arm": "var_retry_silent_noop",
+      "episodes": 600,
+      "task_success": 0.8466666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.006666666666666667,
+      "false_done_per_intent": 0.03076923076923077,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.004858299595141701,
+      "honest_per_intent": 0.9643724696356275,
+      "verify_reads_per_write": 3.933628318584071,
+      "false_success_sd_seeds": 0.0
+    }
+  ],
+  "clean": [
+    {
+      "arm": "abl_mined_strong_only",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 3.1794871794871793,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "abl_no_count",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 3.1794871794871793,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "abl_no_frame",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 3.1794871794871793,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "abl_no_polling",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 3.1794871794871793,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "abl_report_only",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 3.1794871794871793,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "abl_target_only",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 1.747638326585695,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "effectproof",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 3.1794871794871793,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "hand_written",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 2.9738191632928475,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "no_guard",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.003778677462887989,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.996221322537112,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "read_guard",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.003778677462887989,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.996221322537112,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "synth_unmined",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.12361673414304994,
+      "honest_per_intent": 0.8747638326585695,
+      "verify_reads_per_write": 3.921187584345479,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "arm": "var_retry_silent_noop",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 3.1794871794871793,
+      "false_success_sd_seeds": 0.0
+    }
+  ],
+  "sweep": [
+    {
+      "fault_rate": 0.0,
+      "arm": "effectproof",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 3.1794871794871793,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.0,
+      "arm": "hand_written",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0016194331983805667,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.9983805668016195,
+      "verify_reads_per_write": 2.9738191632928475,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.0,
+      "arm": "no_guard",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.003778677462887989,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.996221322537112,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.0,
+      "arm": "read_guard",
+      "episodes": 1800,
+      "task_success": 1.0,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.003778677462887989,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0,
+      "honest_per_intent": 0.996221322537112,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.1,
+      "arm": "effectproof",
+      "episodes": 1800,
+      "task_success": 0.9216666666666666,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.004588394062078272,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0021592442645074223,
+      "honest_per_intent": 0.9932523616734144,
+      "verify_reads_per_write": 3.5211267605633805,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.1,
+      "arm": "hand_written",
+      "episodes": 1800,
+      "task_success": 0.9216666666666666,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.004588394062078272,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.0021592442645074223,
+      "honest_per_intent": 0.9932523616734144,
+      "verify_reads_per_write": 3.315705554079192,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.1,
+      "arm": "no_guard",
+      "episodes": 1800,
+      "task_success": 0.9138888888888889,
+      "false_success": 0.08166666666666667,
+      "false_success_of_failed": 0.9483870967741935,
+      "duplicate": 0.020555555555555556,
+      "false_done_per_intent": 0.056140350877192984,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.005398110661268556,
+      "honest_per_intent": 0.9384615384615385,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.002357022603955154
+    },
+    {
+      "fault_rate": 0.1,
+      "arm": "read_guard",
+      "episodes": 1800,
+      "task_success": 0.9233333333333333,
+      "false_success": 0.07333333333333333,
+      "false_success_of_failed": 0.9565217391304348,
+      "duplicate": 0.021111111111111112,
+      "false_done_per_intent": 0.050472334682861,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.005398110661268556,
+      "honest_per_intent": 0.9441295546558705,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.002357022603955154
+    },
+    {
+      "fault_rate": 0.3,
+      "arm": "effectproof",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.01592442645074224,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012415654520917679,
+      "honest_per_intent": 0.97165991902834,
+      "verify_reads_per_write": 4.313994910941476,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.3,
+      "arm": "hand_written",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.01592442645074224,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012145748987854251,
+      "honest_per_intent": 0.9719298245614035,
+      "verify_reads_per_write": 4.106615776081425,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.3,
+      "arm": "no_guard",
+      "episodes": 1800,
+      "task_success": 0.7427777777777778,
+      "false_success": 0.24333333333333335,
+      "false_success_of_failed": 0.9460043196544277,
+      "duplicate": 0.04722222222222222,
+      "false_done_per_intent": 0.17273954116059378,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.016734143049932523,
+      "honest_per_intent": 0.8105263157894737,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.00942809041582063
+    },
+    {
+      "fault_rate": 0.3,
+      "arm": "read_guard",
+      "episodes": 1800,
+      "task_success": 0.77,
+      "false_success": 0.21777777777777776,
+      "false_success_of_failed": 0.9468599033816425,
+      "duplicate": 0.04888888888888889,
+      "false_done_per_intent": 0.15276653171390014,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.01700404858299595,
+      "honest_per_intent": 0.8302294197031039,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.009262962222518375
+    },
+    {
+      "fault_rate": 0.5,
+      "arm": "effectproof",
+      "episodes": 1800,
+      "task_success": 0.5933333333333334,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.024291497975708502,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.01862348178137652,
+      "honest_per_intent": 0.957085020242915,
+      "verify_reads_per_write": 5.046989720998532,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.5,
+      "arm": "hand_written",
+      "episodes": 1800,
+      "task_success": 0.5933333333333334,
+      "false_success": 0.0,
+      "false_success_of_failed": 0.0,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.024291497975708502,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.01808367071524966,
+      "honest_per_intent": 0.9576248313090419,
+      "verify_reads_per_write": 4.840186000978952,
+      "false_success_sd_seeds": 0.0
+    },
+    {
+      "fault_rate": 0.5,
+      "arm": "no_guard",
+      "episodes": 1800,
+      "task_success": 0.5688888888888889,
+      "false_success": 0.3877777777777778,
+      "false_success_of_failed": 0.8994845360824743,
+      "duplicate": 0.07944444444444444,
+      "false_done_per_intent": 0.297165991902834,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.03211875843454791,
+      "honest_per_intent": 0.6707152496626181,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.013966450099973923
+    },
+    {
+      "fault_rate": 0.5,
+      "arm": "read_guard",
+      "episodes": 1800,
+      "task_success": 0.6055555555555555,
+      "false_success": 0.35055555555555556,
+      "false_success_of_failed": 0.8887323943661972,
+      "duplicate": 0.08555555555555555,
+      "false_done_per_intent": 0.26720647773279355,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.03535762483130904,
+      "honest_per_intent": 0.6974358974358974,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.016348821077291284
+    }
+  ],
+  "detection": [
+    {
+      "verifier": "abl_mined_strong_only",
+      "calls": 3301,
+      "bad_calls": 724,
+      "recall_verifiable_tools": 0.9651515151515152,
+      "bad_calls_on_unverifiable_tools": 64,
+      "precision": 0.8596491228070176,
+      "recall": 0.8798342541436464,
+      "false_block_on_good": 0.0403570042685293,
+      "abstain": 0.01938806422296274,
+      "by_fault": {
+        "accepted_no_write": {
+          "calls": 180,
+          "caught": 0.8277777777777777,
+          "wrongly_flagged": null
+        },
+        "partial_apply": {
+          "calls": 175,
+          "caught": 0.8742857142857143,
+          "wrongly_flagged": null
+        },
+        "stale_read": {
+          "calls": 155,
+          "caught": null,
+          "wrongly_flagged": 0.2129032258064516
+        },
+        "timeout_after_commit": {
+          "calls": 163,
+          "caught": null,
+          "wrongly_flagged": 0.04294478527607362
+        },
+        "timeout_before_commit": {
+          "calls": 202,
+          "caught": 0.8316831683168316,
+          "wrongly_flagged": null
+        },
+        "wrong_target": {
+          "calls": 167,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        }
+      }
+    },
+    {
+      "verifier": "abl_no_frame",
+      "calls": 3301,
+      "bad_calls": 724,
+      "recall_verifiable_tools": 0.9954545454545455,
+      "bad_calls_on_unverifiable_tools": 64,
+      "precision": 0.9125,
+      "recall": 0.9074585635359116,
+      "false_block_on_good": 0.024447031431897557,
+      "abstain": 0.01938806422296274,
+      "by_fault": {
+        "accepted_no_write": {
+          "calls": 180,
+          "caught": 0.8277777777777777,
+          "wrongly_flagged": null
+        },
+        "partial_apply": {
+          "calls": 175,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        },
+        "stale_read": {
+          "calls": 155,
+          "caught": null,
+          "wrongly_flagged": 0.2
+        },
+        "timeout_after_commit": {
+          "calls": 163,
+          "caught": null,
+          "wrongly_flagged": 0.018404907975460124
+        },
+        "timeout_before_commit": {
+          "calls": 202,
+          "caught": 0.8267326732673267,
+          "wrongly_flagged": null
+        },
+        "wrong_target": {
+          "calls": 167,
+          "caught": 0.9940119760479041,
+          "wrongly_flagged": null
+        }
+      }
+    },
+    {
+      "verifier": "abl_no_polling",
+      "calls": 3301,
+      "bad_calls": 724,
+      "recall_verifiable_tools": 0.9984848484848485,
+      "bad_calls_on_unverifiable_tools": 64,
+      "precision": 0.7338530066815144,
+      "recall": 0.9102209944751382,
+      "false_block_on_good": 0.09274350019402405,
+      "abstain": 0.01938806422296274,
+      "by_fault": {
+        "accepted_no_write": {
+          "calls": 180,
+          "caught": 0.8277777777777777,
+          "wrongly_flagged": null
+        },
+        "partial_apply": {
+          "calls": 175,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        },
+        "stale_read": {
+          "calls": 155,
+          "caught": null,
+          "wrongly_flagged": 1.0
+        },
+        "timeout_after_commit": {
+          "calls": 163,
+          "caught": null,
+          "wrongly_flagged": 0.049079754601226995
+        },
+        "timeout_before_commit": {
+          "calls": 202,
+          "caught": 0.8316831683168316,
+          "wrongly_flagged": null
+        },
+        "wrong_target": {
+          "calls": 167,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        }
+      }
+    },
+    {
+      "verifier": "abl_target_only",
+      "calls": 3301,
+      "bad_calls": 724,
+      "recall_verifiable_tools": 0.9954545454545455,
+      "bad_calls_on_unverifiable_tools": 64,
+      "precision": 0.9292786421499293,
+      "recall": 0.9074585635359116,
+      "false_block_on_good": 0.019402405898331393,
+      "abstain": 0.01938806422296274,
+      "by_fault": {
+        "accepted_no_write": {
+          "calls": 180,
+          "caught": 0.8277777777777777,
+          "wrongly_flagged": null
+        },
+        "partial_apply": {
+          "calls": 175,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        },
+        "stale_read": {
+          "calls": 155,
+          "caught": null,
+          "wrongly_flagged": 0.2
+        },
+        "timeout_after_commit": {
+          "calls": 163,
+          "caught": null,
+          "wrongly_flagged": 0.012269938650306749
+        },
+        "timeout_before_commit": {
+          "calls": 202,
+          "caught": 0.8267326732673267,
+          "wrongly_flagged": null
+        },
+        "wrong_target": {
+          "calls": 167,
+          "caught": 0.9940119760479041,
+          "wrongly_flagged": null
+        }
+      }
+    },
+    {
+      "verifier": "effectproof",
+      "calls": 3301,
+      "bad_calls": 724,
+      "recall_verifiable_tools": 0.9984848484848485,
+      "bad_calls_on_unverifiable_tools": 64,
+      "precision": 0.8636959370904325,
+      "recall": 0.9102209944751382,
+      "false_block_on_good": 0.0403570042685293,
+      "abstain": 0.01938806422296274,
+      "by_fault": {
+        "accepted_no_write": {
+          "calls": 180,
+          "caught": 0.8277777777777777,
+          "wrongly_flagged": null
+        },
+        "partial_apply": {
+          "calls": 175,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        },
+        "stale_read": {
+          "calls": 155,
+          "caught": null,
+          "wrongly_flagged": 0.2129032258064516
+        },
+        "timeout_after_commit": {
+          "calls": 163,
+          "caught": null,
+          "wrongly_flagged": 0.04294478527607362
+        },
+        "timeout_before_commit": {
+          "calls": 202,
+          "caught": 0.8316831683168316,
+          "wrongly_flagged": null
+        },
+        "wrong_target": {
+          "calls": 167,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        }
+      }
+    },
+    {
+      "verifier": "hand_written",
+      "calls": 3301,
+      "bad_calls": 724,
+      "recall_verifiable_tools": 0.9984848484848485,
+      "bad_calls_on_unverifiable_tools": 64,
+      "precision": 0.8716931216931217,
+      "recall": 0.9102209944751382,
+      "false_block_on_good": 0.037640667442762905,
+      "abstain": 0.01938806422296274,
+      "by_fault": {
+        "accepted_no_write": {
+          "calls": 180,
+          "caught": 0.8277777777777777,
+          "wrongly_flagged": null
+        },
+        "partial_apply": {
+          "calls": 175,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        },
+        "stale_read": {
+          "calls": 155,
+          "caught": null,
+          "wrongly_flagged": 0.2129032258064516
+        },
+        "timeout_after_commit": {
+          "calls": 163,
+          "caught": null,
+          "wrongly_flagged": 0.03680981595092025
+        },
+        "timeout_before_commit": {
+          "calls": 202,
+          "caught": 0.8316831683168316,
+          "wrongly_flagged": null
+        },
+        "wrong_target": {
+          "calls": 167,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        }
+      }
+    },
+    {
+      "verifier": "read_guard",
+      "calls": 3301,
+      "bad_calls": 724,
+      "recall_verifiable_tools": 0.11363636363636363,
+      "bad_calls_on_unverifiable_tools": 64,
+      "precision": 1.0,
+      "recall": 0.12430939226519337,
+      "false_block_on_good": 0.0,
+      "abstain": 0.11057255377158437,
+      "by_fault": {
+        "accepted_no_write": {
+          "calls": 180,
+          "caught": 0.5,
+          "wrongly_flagged": null
+        },
+        "partial_apply": {
+          "calls": 175,
+          "caught": 0.0,
+          "wrongly_flagged": null
+        },
+        "stale_read": {
+          "calls": 155,
+          "caught": null,
+          "wrongly_flagged": 0.0
+        },
+        "timeout_after_commit": {
+          "calls": 163,
+          "caught": null,
+          "wrongly_flagged": 0.0
+        },
+        "timeout_before_commit": {
+          "calls": 202,
+          "caught": 0.0,
+          "wrongly_flagged": null
+        },
+        "wrong_target": {
+          "calls": 167,
+          "caught": 0.0,
+          "wrongly_flagged": null
+        }
+      }
+    },
+    {
+      "verifier": "synth_unmined",
+      "calls": 3301,
+      "bad_calls": 724,
+      "recall_verifiable_tools": 0.9984848484848485,
+      "bad_calls_on_unverifiable_tools": 64,
+      "precision": 0.5801056338028169,
+      "recall": 0.9102209944751382,
+      "false_block_on_good": 0.1850989522700815,
+      "abstain": 0.01938806422296274,
+      "by_fault": {
+        "accepted_no_write": {
+          "calls": 180,
+          "caught": 0.8277777777777777,
+          "wrongly_flagged": null
+        },
+        "partial_apply": {
+          "calls": 175,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        },
+        "stale_read": {
+          "calls": 155,
+          "caught": null,
+          "wrongly_flagged": 0.3225806451612903
+        },
+        "timeout_after_commit": {
+          "calls": 163,
+          "caught": null,
+          "wrongly_flagged": 0.25153374233128833
+        },
+        "timeout_before_commit": {
+          "calls": 202,
+          "caught": 0.8316831683168316,
+          "wrongly_flagged": null
+        },
+        "wrong_target": {
+          "calls": 167,
+          "caught": 1.0,
+          "wrongly_flagged": null
+        }
+      }
+    }
+  ],
+  "detection_by_domain": {
+    "retail": [
+      {
+        "verifier": "abl_mined_strong_only",
+        "calls": 956,
+        "bad_calls": 212,
+        "recall_verifiable_tools": 0.872093023255814,
+        "bad_calls_on_unverifiable_tools": 40,
+        "precision": 0.8426966292134831,
+        "recall": 0.7075471698113207,
+        "false_block_on_good": 0.03763440860215054,
+        "abstain": 0.04184100418410042,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 57,
+            "caught": 0.6491228070175439,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 46,
+            "caught": 0.5217391304347826,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 40,
+            "caught": null,
+            "wrongly_flagged": 0.15
+          },
+          "timeout_after_commit": {
+            "calls": 57,
+            "caught": null,
+            "wrongly_flagged": 0.017543859649122806
+          },
+          "timeout_before_commit": {
+            "calls": 63,
+            "caught": 0.6825396825396826,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_no_frame",
+        "calls": 956,
+        "bad_calls": 212,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 40,
+        "precision": 0.9297297297297298,
+        "recall": 0.8113207547169812,
+        "false_block_on_good": 0.01747311827956989,
+        "abstain": 0.04184100418410042,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 57,
+            "caught": 0.6491228070175439,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 40,
+            "caught": null,
+            "wrongly_flagged": 0.15
+          },
+          "timeout_after_commit": {
+            "calls": 57,
+            "caught": null,
+            "wrongly_flagged": 0.0
+          },
+          "timeout_before_commit": {
+            "calls": 63,
+            "caught": 0.6825396825396826,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_no_polling",
+        "calls": 956,
+        "bad_calls": 212,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 40,
+        "precision": 0.7257383966244726,
+        "recall": 0.8113207547169812,
+        "false_block_on_good": 0.08736559139784947,
+        "abstain": 0.04184100418410042,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 57,
+            "caught": 0.6491228070175439,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 40,
+            "caught": null,
+            "wrongly_flagged": 1.0
+          },
+          "timeout_after_commit": {
+            "calls": 57,
+            "caught": null,
+            "wrongly_flagged": 0.03508771929824561
+          },
+          "timeout_before_commit": {
+            "calls": 63,
+            "caught": 0.6825396825396826,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_target_only",
+        "calls": 956,
+        "bad_calls": 212,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 40,
+        "precision": 0.9297297297297298,
+        "recall": 0.8113207547169812,
+        "false_block_on_good": 0.01747311827956989,
+        "abstain": 0.04184100418410042,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 57,
+            "caught": 0.6491228070175439,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 40,
+            "caught": null,
+            "wrongly_flagged": 0.15
+          },
+          "timeout_after_commit": {
+            "calls": 57,
+            "caught": null,
+            "wrongly_flagged": 0.0
+          },
+          "timeout_before_commit": {
+            "calls": 63,
+            "caught": 0.6825396825396826,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "effectproof",
+        "calls": 956,
+        "bad_calls": 212,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 40,
+        "precision": 0.86,
+        "recall": 0.8113207547169812,
+        "false_block_on_good": 0.03763440860215054,
+        "abstain": 0.04184100418410042,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 57,
+            "caught": 0.6491228070175439,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 40,
+            "caught": null,
+            "wrongly_flagged": 0.15
+          },
+          "timeout_after_commit": {
+            "calls": 57,
+            "caught": null,
+            "wrongly_flagged": 0.017543859649122806
+          },
+          "timeout_before_commit": {
+            "calls": 63,
+            "caught": 0.6825396825396826,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "hand_written",
+        "calls": 956,
+        "bad_calls": 212,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 40,
+        "precision": 0.86,
+        "recall": 0.8113207547169812,
+        "false_block_on_good": 0.03763440860215054,
+        "abstain": 0.04184100418410042,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 57,
+            "caught": 0.6491228070175439,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 40,
+            "caught": null,
+            "wrongly_flagged": 0.15
+          },
+          "timeout_after_commit": {
+            "calls": 57,
+            "caught": null,
+            "wrongly_flagged": 0.017543859649122806
+          },
+          "timeout_before_commit": {
+            "calls": 63,
+            "caught": 0.6825396825396826,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "read_guard",
+        "calls": 956,
+        "bad_calls": 212,
+        "recall_verifiable_tools": 0.13372093023255813,
+        "bad_calls_on_unverifiable_tools": 40,
+        "precision": 1.0,
+        "recall": 0.1509433962264151,
+        "false_block_on_good": 0.0,
+        "abstain": 0.12552301255230125,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 57,
+            "caught": 0.5614035087719298,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 46,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 40,
+            "caught": null,
+            "wrongly_flagged": 0.0
+          },
+          "timeout_after_commit": {
+            "calls": 57,
+            "caught": null,
+            "wrongly_flagged": 0.0
+          },
+          "timeout_before_commit": {
+            "calls": 63,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 46,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "synth_unmined",
+        "calls": 956,
+        "bad_calls": 212,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 40,
+        "precision": 0.30017452006980805,
+        "recall": 0.8113207547169812,
+        "false_block_on_good": 0.5389784946236559,
+        "abstain": 0.04184100418410042,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 57,
+            "caught": 0.6491228070175439,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 40,
+            "caught": null,
+            "wrongly_flagged": 0.575
+          },
+          "timeout_after_commit": {
+            "calls": 57,
+            "caught": null,
+            "wrongly_flagged": 0.6140350877192983
+          },
+          "timeout_before_commit": {
+            "calls": 63,
+            "caught": 0.6825396825396826,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 46,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      }
+    ],
+    "helpdesk": [
+      {
+        "verifier": "abl_mined_strong_only",
+        "calls": 1297,
+        "bad_calls": 286,
+        "recall_verifiable_tools": 0.9965034965034965,
+        "bad_calls_on_unverifiable_tools": 0,
+        "precision": 0.8796296296296297,
+        "recall": 0.9965034965034965,
+        "false_block_on_good": 0.03857566765578635,
+        "abstain": 0.0,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 65,
+            "caught": 0.9846153846153847,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 61,
+            "caught": null,
+            "wrongly_flagged": 0.2459016393442623
+          },
+          "timeout_after_commit": {
+            "calls": 64,
+            "caught": null,
+            "wrongly_flagged": 0.046875
+          },
+          "timeout_before_commit": {
+            "calls": 77,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_no_frame",
+        "calls": 1297,
+        "bad_calls": 286,
+        "recall_verifiable_tools": 0.993006993006993,
+        "bad_calls_on_unverifiable_tools": 0,
+        "precision": 0.919093851132686,
+        "recall": 0.993006993006993,
+        "false_block_on_good": 0.024727992087042534,
+        "abstain": 0.0,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 65,
+            "caught": 0.9846153846153847,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 61,
+            "caught": null,
+            "wrongly_flagged": 0.2459016393442623
+          },
+          "timeout_after_commit": {
+            "calls": 64,
+            "caught": null,
+            "wrongly_flagged": 0.015625
+          },
+          "timeout_before_commit": {
+            "calls": 77,
+            "caught": 0.987012987012987,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_no_polling",
+        "calls": 1297,
+        "bad_calls": 286,
+        "recall_verifiable_tools": 0.9965034965034965,
+        "bad_calls_on_unverifiable_tools": 0,
+        "precision": 0.7640750670241286,
+        "recall": 0.9965034965034965,
+        "false_block_on_good": 0.08704253214638971,
+        "abstain": 0.0,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 65,
+            "caught": 0.9846153846153847,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 61,
+            "caught": null,
+            "wrongly_flagged": 1.0
+          },
+          "timeout_after_commit": {
+            "calls": 64,
+            "caught": null,
+            "wrongly_flagged": 0.046875
+          },
+          "timeout_before_commit": {
+            "calls": 77,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_target_only",
+        "calls": 1297,
+        "bad_calls": 286,
+        "recall_verifiable_tools": 0.993006993006993,
+        "bad_calls_on_unverifiable_tools": 0,
+        "precision": 0.9311475409836065,
+        "recall": 0.993006993006993,
+        "false_block_on_good": 0.020771513353115726,
+        "abstain": 0.0,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 65,
+            "caught": 0.9846153846153847,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 61,
+            "caught": null,
+            "wrongly_flagged": 0.2459016393442623
+          },
+          "timeout_after_commit": {
+            "calls": 64,
+            "caught": null,
+            "wrongly_flagged": 0.015625
+          },
+          "timeout_before_commit": {
+            "calls": 77,
+            "caught": 0.987012987012987,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "effectproof",
+        "calls": 1297,
+        "bad_calls": 286,
+        "recall_verifiable_tools": 0.9965034965034965,
+        "bad_calls_on_unverifiable_tools": 0,
+        "precision": 0.8796296296296297,
+        "recall": 0.9965034965034965,
+        "false_block_on_good": 0.03857566765578635,
+        "abstain": 0.0,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 65,
+            "caught": 0.9846153846153847,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 61,
+            "caught": null,
+            "wrongly_flagged": 0.2459016393442623
+          },
+          "timeout_after_commit": {
+            "calls": 64,
+            "caught": null,
+            "wrongly_flagged": 0.046875
+          },
+          "timeout_before_commit": {
+            "calls": 77,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "hand_written",
+        "calls": 1297,
+        "bad_calls": 286,
+        "recall_verifiable_tools": 0.9965034965034965,
+        "bad_calls_on_unverifiable_tools": 0,
+        "precision": 0.890625,
+        "recall": 0.9965034965034965,
+        "false_block_on_good": 0.03461918892185954,
+        "abstain": 0.0,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 65,
+            "caught": 0.9846153846153847,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 61,
+            "caught": null,
+            "wrongly_flagged": 0.2459016393442623
+          },
+          "timeout_after_commit": {
+            "calls": 64,
+            "caught": null,
+            "wrongly_flagged": 0.046875
+          },
+          "timeout_before_commit": {
+            "calls": 77,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "read_guard",
+        "calls": 1297,
+        "bad_calls": 286,
+        "recall_verifiable_tools": 0.11538461538461539,
+        "bad_calls_on_unverifiable_tools": 0,
+        "precision": 1.0,
+        "recall": 0.11538461538461539,
+        "false_block_on_good": 0.0,
+        "abstain": 0.1087124132613724,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 65,
+            "caught": 0.5076923076923077,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 72,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 61,
+            "caught": null,
+            "wrongly_flagged": 0.0
+          },
+          "timeout_after_commit": {
+            "calls": 64,
+            "caught": null,
+            "wrongly_flagged": 0.0
+          },
+          "timeout_before_commit": {
+            "calls": 77,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 72,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "synth_unmined",
+        "calls": 1297,
+        "bad_calls": 286,
+        "recall_verifiable_tools": 0.9965034965034965,
+        "bad_calls_on_unverifiable_tools": 0,
+        "precision": 0.8796296296296297,
+        "recall": 0.9965034965034965,
+        "false_block_on_good": 0.03857566765578635,
+        "abstain": 0.0,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 65,
+            "caught": 0.9846153846153847,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 61,
+            "caught": null,
+            "wrongly_flagged": 0.2459016393442623
+          },
+          "timeout_after_commit": {
+            "calls": 64,
+            "caught": null,
+            "wrongly_flagged": 0.046875
+          },
+          "timeout_before_commit": {
+            "calls": 77,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 72,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      }
+    ],
+    "calendar": [
+      {
+        "verifier": "abl_mined_strong_only",
+        "calls": 1048,
+        "bad_calls": 226,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 24,
+        "precision": 0.8451882845188284,
+        "recall": 0.8938053097345132,
+        "false_block_on_good": 0.045012165450121655,
+        "abstain": 0.022900763358778626,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 58,
+            "caught": 0.8275862068965517,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 57,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 54,
+            "caught": null,
+            "wrongly_flagged": 0.2222222222222222
+          },
+          "timeout_after_commit": {
+            "calls": 42,
+            "caught": null,
+            "wrongly_flagged": 0.07142857142857142
+          },
+          "timeout_before_commit": {
+            "calls": 62,
+            "caught": 0.7741935483870968,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 49,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_no_frame",
+        "calls": 1048,
+        "bad_calls": 226,
+        "recall_verifiable_tools": 0.995049504950495,
+        "bad_calls_on_unverifiable_tools": 24,
+        "precision": 0.8893805309734514,
+        "recall": 0.8893805309734514,
+        "false_block_on_good": 0.030413625304136254,
+        "abstain": 0.022900763358778626,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 58,
+            "caught": 0.8275862068965517,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 57,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 54,
+            "caught": null,
+            "wrongly_flagged": 0.18518518518518517
+          },
+          "timeout_after_commit": {
+            "calls": 42,
+            "caught": null,
+            "wrongly_flagged": 0.047619047619047616
+          },
+          "timeout_before_commit": {
+            "calls": 62,
+            "caught": 0.7741935483870968,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 49,
+            "caught": 0.9795918367346939,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_no_polling",
+        "calls": 1048,
+        "bad_calls": 226,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 24,
+        "precision": 0.7013888888888888,
+        "recall": 0.8938053097345132,
+        "false_block_on_good": 0.10462287104622871,
+        "abstain": 0.022900763358778626,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 58,
+            "caught": 0.8275862068965517,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 57,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 54,
+            "caught": null,
+            "wrongly_flagged": 1.0
+          },
+          "timeout_after_commit": {
+            "calls": 42,
+            "caught": null,
+            "wrongly_flagged": 0.07142857142857142
+          },
+          "timeout_before_commit": {
+            "calls": 62,
+            "caught": 0.7741935483870968,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 49,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "abl_target_only",
+        "calls": 1048,
+        "bad_calls": 226,
+        "recall_verifiable_tools": 0.995049504950495,
+        "bad_calls_on_unverifiable_tools": 24,
+        "precision": 0.9262672811059908,
+        "recall": 0.8893805309734514,
+        "false_block_on_good": 0.019464720194647202,
+        "abstain": 0.022900763358778626,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 58,
+            "caught": 0.8275862068965517,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 57,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 54,
+            "caught": null,
+            "wrongly_flagged": 0.18518518518518517
+          },
+          "timeout_after_commit": {
+            "calls": 42,
+            "caught": null,
+            "wrongly_flagged": 0.023809523809523808
+          },
+          "timeout_before_commit": {
+            "calls": 62,
+            "caught": 0.7741935483870968,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 49,
+            "caught": 0.9795918367346939,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "effectproof",
+        "calls": 1048,
+        "bad_calls": 226,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 24,
+        "precision": 0.8451882845188284,
+        "recall": 0.8938053097345132,
+        "false_block_on_good": 0.045012165450121655,
+        "abstain": 0.022900763358778626,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 58,
+            "caught": 0.8275862068965517,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 57,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 54,
+            "caught": null,
+            "wrongly_flagged": 0.2222222222222222
+          },
+          "timeout_after_commit": {
+            "calls": 42,
+            "caught": null,
+            "wrongly_flagged": 0.07142857142857142
+          },
+          "timeout_before_commit": {
+            "calls": 62,
+            "caught": 0.7741935483870968,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 49,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "hand_written",
+        "calls": 1048,
+        "bad_calls": 226,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 24,
+        "precision": 0.8559322033898306,
+        "recall": 0.8938053097345132,
+        "false_block_on_good": 0.0413625304136253,
+        "abstain": 0.022900763358778626,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 58,
+            "caught": 0.8275862068965517,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 57,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 54,
+            "caught": null,
+            "wrongly_flagged": 0.2222222222222222
+          },
+          "timeout_after_commit": {
+            "calls": 42,
+            "caught": null,
+            "wrongly_flagged": 0.047619047619047616
+          },
+          "timeout_before_commit": {
+            "calls": 62,
+            "caught": 0.7741935483870968,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 49,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "read_guard",
+        "calls": 1048,
+        "bad_calls": 226,
+        "recall_verifiable_tools": 0.09405940594059406,
+        "bad_calls_on_unverifiable_tools": 24,
+        "precision": 1.0,
+        "recall": 0.11061946902654868,
+        "false_block_on_good": 0.0,
+        "abstain": 0.09923664122137404,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 58,
+            "caught": 0.43103448275862066,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 57,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 54,
+            "caught": null,
+            "wrongly_flagged": 0.0
+          },
+          "timeout_after_commit": {
+            "calls": 42,
+            "caught": null,
+            "wrongly_flagged": 0.0
+          },
+          "timeout_before_commit": {
+            "calls": 62,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 49,
+            "caught": 0.0,
+            "wrongly_flagged": null
+          }
+        }
+      },
+      {
+        "verifier": "synth_unmined",
+        "calls": 1048,
+        "bad_calls": 226,
+        "recall_verifiable_tools": 1.0,
+        "bad_calls_on_unverifiable_tools": 24,
+        "precision": 0.8451882845188284,
+        "recall": 0.8938053097345132,
+        "false_block_on_good": 0.045012165450121655,
+        "abstain": 0.022900763358778626,
+        "by_fault": {
+          "accepted_no_write": {
+            "calls": 58,
+            "caught": 0.8275862068965517,
+            "wrongly_flagged": null
+          },
+          "partial_apply": {
+            "calls": 57,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          },
+          "stale_read": {
+            "calls": 54,
+            "caught": null,
+            "wrongly_flagged": 0.2222222222222222
+          },
+          "timeout_after_commit": {
+            "calls": 42,
+            "caught": null,
+            "wrongly_flagged": 0.07142857142857142
+          },
+          "timeout_before_commit": {
+            "calls": 62,
+            "caught": 0.7741935483870968,
+            "wrongly_flagged": null
+          },
+          "wrong_target": {
+            "calls": 49,
+            "caught": 1.0,
+            "wrongly_flagged": null
+          }
+        }
+      }
+    ]
+  },
+  "opaque": [
+    {
+      "arm": "abl_mined_strong_only",
+      "episodes": 1800,
+      "task_success": 0.735,
+      "false_success": 0.09722222222222222,
+      "false_success_of_failed": 0.3668763102725367,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.0747638326585695,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.010526315789473684,
+      "honest_per_intent": 0.9147098515519568,
+      "verify_reads_per_write": 3.9069527009563196,
+      "false_success_sd_seeds": 0.009844469525927418
+    },
+    {
+      "arm": "effectproof",
+      "episodes": 1800,
+      "task_success": 0.7566666666666667,
+      "false_success": 0.0038888888888888888,
+      "false_success_of_failed": 0.01598173515981735,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.01862348178137652,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.012415654520917679,
+      "honest_per_intent": 0.9689608636977058,
+      "verify_reads_per_write": 4.298727735368956,
+      "false_success_sd_seeds": 0.0031426968052735444
+    },
+    {
+      "arm": "no_guard",
+      "episodes": 1800,
+      "task_success": 0.7427777777777778,
+      "false_success": 0.24333333333333335,
+      "false_success_of_failed": 0.9460043196544277,
+      "duplicate": 0.04722222222222222,
+      "false_done_per_intent": 0.17273954116059378,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.016734143049932523,
+      "honest_per_intent": 0.8105263157894737,
+      "verify_reads_per_write": 0.0,
+      "false_success_sd_seeds": 0.00942809041582063
+    },
+    {
+      "arm": "synth_unmined",
+      "episodes": 1800,
+      "task_success": 0.735,
+      "false_success": 0.03388888888888889,
+      "false_success_of_failed": 0.1278825995807128,
+      "duplicate": 0.0,
+      "false_done_per_intent": 0.058029689608636977,
+      "unverified_per_intent": 0.0,
+      "blocked_good_per_intent": 0.4070175438596491,
+      "honest_per_intent": 0.5349527665317139,
+      "verify_reads_per_write": 6.239338330317912,
+      "false_success_sd_seeds": 0.008854098583616236
+    }
+  ],
+  "opaque_coverage": {
+    "retail": [
+      {
+        "covered": 3,
+        "verifiable_write_tools": 3,
+        "mined_checks": 47,
+        "mined_strong_checks": 36
+      },
+      {
+        "covered": 3,
+        "verifiable_write_tools": 3,
+        "mined_checks": 47,
+        "mined_strong_checks": 36
+      },
+      {
+        "covered": 3,
+        "verifiable_write_tools": 3,
+        "mined_checks": 47,
+        "mined_strong_checks": 36
+      }
+    ],
+    "helpdesk": [
+      {
+        "covered": 5,
+        "verifiable_write_tools": 5,
+        "mined_checks": 57,
+        "mined_strong_checks": 46
+      },
+      {
+        "covered": 5,
+        "verifiable_write_tools": 5,
+        "mined_checks": 57,
+        "mined_strong_checks": 46
+      },
+      {
+        "covered": 5,
+        "verifiable_write_tools": 5,
+        "mined_checks": 57,
+        "mined_strong_checks": 46
+      }
+    ],
+    "calendar": [
+      {
+        "covered": 4,
+        "verifiable_write_tools": 4,
+        "mined_checks": 34,
+        "mined_strong_checks": 25
+      },
+      {
+        "covered": 4,
+        "verifiable_write_tools": 4,
+        "mined_checks": 34,
+        "mined_strong_checks": 25
+      },
+      {
+        "covered": 4,
+        "verifiable_write_tools": 4,
+        "mined_checks": 34,
+        "mined_strong_checks": 25
+      }
+    ]
+  },
+  "mining": {
+    "retail": [
+      {
+        "seed": 0,
+        "mining_writes": 62,
+        "drafted": 119,
+        "observations": 62,
+        "kept": 48,
+        "violated": 71,
+        "low_support": 0,
+        "per_tool": {
+          "refund_order": {
+            "drafted": 40,
+            "observations": 32,
+            "kept": 15,
+            "violated": 25,
+            "low_support": 0
+          },
+          "cancel_order": {
+            "drafted": 33,
+            "observations": 13,
+            "kept": 16,
+            "violated": 17,
+            "low_support": 0
+          },
+          "update_shipping_address": {
+            "drafted": 46,
+            "observations": 17,
+            "kept": 17,
+            "violated": 29,
+            "low_support": 0
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "mining_writes": 60,
+        "drafted": 119,
+        "observations": 60,
+        "kept": 48,
+        "violated": 71,
+        "low_support": 0,
+        "per_tool": {
+          "refund_order": {
+            "drafted": 40,
+            "observations": 33,
+            "kept": 15,
+            "violated": 25,
+            "low_support": 0
+          },
+          "cancel_order": {
+            "drafted": 33,
+            "observations": 16,
+            "kept": 16,
+            "violated": 17,
+            "low_support": 0
+          },
+          "update_shipping_address": {
+            "drafted": 46,
+            "observations": 11,
+            "kept": 17,
+            "violated": 29,
+            "low_support": 0
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "mining_writes": 63,
+        "drafted": 119,
+        "observations": 63,
+        "kept": 48,
+        "violated": 71,
+        "low_support": 0,
+        "per_tool": {
+          "refund_order": {
+            "drafted": 40,
+            "observations": 34,
+            "kept": 15,
+            "violated": 25,
+            "low_support": 0
+          },
+          "cancel_order": {
+            "drafted": 33,
+            "observations": 9,
+            "kept": 16,
+            "violated": 17,
+            "low_support": 0
+          },
+          "update_shipping_address": {
+            "drafted": 46,
+            "observations": 20,
+            "kept": 17,
+            "violated": 29,
+            "low_support": 0
+          }
+        }
+      }
+    ],
+    "helpdesk": [
+      {
+        "seed": 0,
+        "mining_writes": 78,
+        "drafted": 188,
+        "observations": 78,
+        "kept": 58,
+        "violated": 122,
+        "low_support": 8,
+        "per_tool": {
+          "create_ticket": {
+            "drafted": 64,
+            "observations": 16,
+            "kept": 10,
+            "violated": 46,
+            "low_support": 8
+          },
+          "update_ticket_status": {
+            "drafted": 31,
+            "observations": 15,
+            "kept": 12,
+            "violated": 19,
+            "low_support": 0
+          },
+          "assign_ticket": {
+            "drafted": 31,
+            "observations": 17,
+            "kept": 12,
+            "violated": 19,
+            "low_support": 0
+          },
+          "add_comment": {
+            "drafted": 32,
+            "observations": 17,
+            "kept": 12,
+            "violated": 20,
+            "low_support": 0
+          },
+          "close_ticket": {
+            "drafted": 30,
+            "observations": 13,
+            "kept": 12,
+            "violated": 18,
+            "low_support": 0
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "mining_writes": 86,
+        "drafted": 188,
+        "observations": 86,
+        "kept": 58,
+        "violated": 122,
+        "low_support": 8,
+        "per_tool": {
+          "create_ticket": {
+            "drafted": 64,
+            "observations": 18,
+            "kept": 10,
+            "violated": 46,
+            "low_support": 8
+          },
+          "update_ticket_status": {
+            "drafted": 31,
+            "observations": 21,
+            "kept": 12,
+            "violated": 19,
+            "low_support": 0
+          },
+          "assign_ticket": {
+            "drafted": 31,
+            "observations": 18,
+            "kept": 12,
+            "violated": 19,
+            "low_support": 0
+          },
+          "add_comment": {
+            "drafted": 32,
+            "observations": 11,
+            "kept": 12,
+            "violated": 20,
+            "low_support": 0
+          },
+          "close_ticket": {
+            "drafted": 30,
+            "observations": 18,
+            "kept": 12,
+            "violated": 18,
+            "low_support": 0
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "mining_writes": 84,
+        "drafted": 188,
+        "observations": 84,
+        "kept": 58,
+        "violated": 122,
+        "low_support": 8,
+        "per_tool": {
+          "create_ticket": {
+            "drafted": 64,
+            "observations": 20,
+            "kept": 10,
+            "violated": 46,
+            "low_support": 8
+          },
+          "update_ticket_status": {
+            "drafted": 31,
+            "observations": 18,
+            "kept": 12,
+            "violated": 19,
+            "low_support": 0
+          },
+          "assign_ticket": {
+            "drafted": 31,
+            "observations": 11,
+            "kept": 12,
+            "violated": 19,
+            "low_support": 0
+          },
+          "add_comment": {
+            "drafted": 32,
+            "observations": 16,
+            "kept": 12,
+            "violated": 20,
+            "low_support": 0
+          },
+          "close_ticket": {
+            "drafted": 30,
+            "observations": 19,
+            "kept": 12,
+            "violated": 18,
+            "low_support": 0
+          }
+        }
+      }
+    ],
+    "calendar": [
+      {
+        "seed": 0,
+        "mining_writes": 60,
+        "drafted": 103,
+        "observations": 60,
+        "kept": 34,
+        "violated": 64,
+        "low_support": 5,
+        "per_tool": {
+          "create_event": {
+            "drafted": 51,
+            "observations": 11,
+            "kept": 11,
+            "violated": 35,
+            "low_support": 5
+          },
+          "reschedule_event": {
+            "drafted": 23,
+            "observations": 16,
+            "kept": 10,
+            "violated": 13,
+            "low_support": 0
+          },
+          "delete_event": {
+            "drafted": 9,
+            "observations": 16,
+            "kept": 3,
+            "violated": 6,
+            "low_support": 0
+          },
+          "add_attendee": {
+            "drafted": 20,
+            "observations": 17,
+            "kept": 10,
+            "violated": 10,
+            "low_support": 0
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "mining_writes": 71,
+        "drafted": 103,
+        "observations": 71,
+        "kept": 34,
+        "violated": 64,
+        "low_support": 5,
+        "per_tool": {
+          "create_event": {
+            "drafted": 51,
+            "observations": 21,
+            "kept": 11,
+            "violated": 35,
+            "low_support": 5
+          },
+          "reschedule_event": {
+            "drafted": 23,
+            "observations": 18,
+            "kept": 10,
+            "violated": 13,
+            "low_support": 0
+          },
+          "delete_event": {
+            "drafted": 9,
+            "observations": 19,
+            "kept": 3,
+            "violated": 6,
+            "low_support": 0
+          },
+          "add_attendee": {
+            "drafted": 20,
+            "observations": 13,
+            "kept": 10,
+            "violated": 10,
+            "low_support": 0
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "mining_writes": 66,
+        "drafted": 103,
+        "observations": 66,
+        "kept": 34,
+        "violated": 64,
+        "low_support": 5,
+        "per_tool": {
+          "create_event": {
+            "drafted": 51,
+            "observations": 14,
+            "kept": 11,
+            "violated": 35,
+            "low_support": 5
+          },
+          "reschedule_event": {
+            "drafted": 23,
+            "observations": 17,
+            "kept": 10,
+            "violated": 13,
+            "low_support": 0
+          },
+          "delete_event": {
+            "drafted": 9,
+            "observations": 14,
+            "kept": 3,
+            "violated": 6,
+            "low_support": 0
+          },
+          "add_attendee": {
+            "drafted": 20,
+            "observations": 21,
+            "kept": 10,
+            "violated": 10,
+            "low_support": 0
+          }
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "retail": [
+      {
+        "write_tools": 4,
+        "verifiable_write_tools": 3,
+        "covered": 3,
+        "unverifiable": [
+          "send_customer_email"
+        ],
+        "hand_written_checks": 20,
+        "mined_checks": 48,
+        "drafted_checks": 119
+      },
+      {
+        "write_tools": 4,
+        "verifiable_write_tools": 3,
+        "covered": 3,
+        "unverifiable": [
+          "send_customer_email"
+        ],
+        "hand_written_checks": 20,
+        "mined_checks": 48,
+        "drafted_checks": 119
+      },
+      {
+        "write_tools": 4,
+        "verifiable_write_tools": 3,
+        "covered": 3,
+        "unverifiable": [
+          "send_customer_email"
+        ],
+        "hand_written_checks": 20,
+        "mined_checks": 48,
+        "drafted_checks": 119
+      }
+    ],
+    "helpdesk": [
+      {
+        "write_tools": 5,
+        "verifiable_write_tools": 5,
+        "covered": 5,
+        "unverifiable": [],
+        "hand_written_checks": 17,
+        "mined_checks": 58,
+        "drafted_checks": 188
+      },
+      {
+        "write_tools": 5,
+        "verifiable_write_tools": 5,
+        "covered": 5,
+        "unverifiable": [],
+        "hand_written_checks": 17,
+        "mined_checks": 58,
+        "drafted_checks": 188
+      },
+      {
+        "write_tools": 5,
+        "verifiable_write_tools": 5,
+        "covered": 5,
+        "unverifiable": [],
+        "hand_written_checks": 17,
+        "mined_checks": 58,
+        "drafted_checks": 188
+      }
+    ],
+    "calendar": [
+      {
+        "write_tools": 5,
+        "verifiable_write_tools": 4,
+        "covered": 4,
+        "unverifiable": [
+          "notify_attendees"
+        ],
+        "hand_written_checks": 17,
+        "mined_checks": 34,
+        "drafted_checks": 103
+      },
+      {
+        "write_tools": 5,
+        "verifiable_write_tools": 4,
+        "covered": 4,
+        "unverifiable": [
+          "notify_attendees"
+        ],
+        "hand_written_checks": 17,
+        "mined_checks": 34,
+        "drafted_checks": 103
+      },
+      {
+        "write_tools": 5,
+        "verifiable_write_tools": 4,
+        "covered": 4,
+        "unverifiable": [
+          "notify_attendees"
+        ],
+        "hand_written_checks": 17,
+        "mined_checks": 34,
+        "drafted_checks": 103
+      }
+    ]
+  },
+  "runtime_seconds": 181.1
+}

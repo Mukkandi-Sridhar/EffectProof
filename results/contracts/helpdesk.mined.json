@@ -1,0 +1,1259 @@
+{
+  "meta": {
+    "min_support": 3,
+    "mined": true
+  },
+  "unverifiable": [],
+  "checks": {
+    "add_comment": [
+      {
+        "tool": "add_comment",
+        "kind": "exists",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "44c711f13499",
+        "text": "get_ticket(ticket_id=arg:ticket_id) exists"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "delta",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.#len",
+        "source": "const:1",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "fc302dcef8bb",
+        "text": "\u0394 get_ticket(ticket_id=arg:ticket_id).comments.#len == const:1"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.-1.body",
+        "source": "arg:body",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "972c3e17c119",
+        "text": "get_ticket(ticket_id=arg:ticket_id).comments.-1.body == arg:body"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "ticket_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "c95e303437cc",
+        "text": "get_ticket(ticket_id=arg:ticket_id).ticket_id unchanged"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "9ff33b777b7c",
+        "text": "get_ticket(ticket_id=arg:ticket_id).customer_id unchanged"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "subject",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "fc54ac0d4423",
+        "text": "get_ticket(ticket_id=arg:ticket_id).subject unchanged"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "priority",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "e36580f42e8a",
+        "text": "get_ticket(ticket_id=arg:ticket_id).priority unchanged"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "status",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "f2e81046d305",
+        "text": "get_ticket(ticket_id=arg:ticket_id).status unchanged"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "assignee",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "52c6bdac314f",
+        "text": "get_ticket(ticket_id=arg:ticket_id).assignee unchanged"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "resolution",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "b86bb430114b",
+        "text": "get_ticket(ticket_id=arg:ticket_id).resolution unchanged"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "count_delta",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "tickets",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "05d48ddd3554",
+        "text": "\u0394 len(list_tickets()) == const:0"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": "arg:ticket_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "af3523811bd0",
+        "text": "list_tickets(): records other than arg:ticket_id unchanged"
+      }
+    ],
+    "assign_ticket": [
+      {
+        "tool": "assign_ticket",
+        "kind": "exists",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "dd218acb7a05",
+        "text": "get_ticket(ticket_id=arg:ticket_id) exists"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "assignee",
+        "source": "arg:assignee",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "4d66c716cfaa",
+        "text": "get_ticket(ticket_id=arg:ticket_id).assignee == arg:assignee"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "ticket_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "e2f7809fe05b",
+        "text": "get_ticket(ticket_id=arg:ticket_id).ticket_id unchanged"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "24dbc10e9d60",
+        "text": "get_ticket(ticket_id=arg:ticket_id).customer_id unchanged"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "subject",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "28325dcdf427",
+        "text": "get_ticket(ticket_id=arg:ticket_id).subject unchanged"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "priority",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "79d5618ada0e",
+        "text": "get_ticket(ticket_id=arg:ticket_id).priority unchanged"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "status",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "d2f8cb789f63",
+        "text": "get_ticket(ticket_id=arg:ticket_id).status unchanged"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "resolution",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "9621f07eb0a3",
+        "text": "get_ticket(ticket_id=arg:ticket_id).resolution unchanged"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "c93ed1bd9788",
+        "text": "get_ticket(ticket_id=arg:ticket_id).comments.#len unchanged"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "count_delta",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "tickets",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "8b8105314723",
+        "text": "\u0394 len(list_tickets()) == const:0"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": "arg:ticket_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "616d65b69a04",
+        "text": "list_tickets(): records other than arg:ticket_id unchanged"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "delta",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "736e08caa299",
+        "text": "\u0394 get_ticket(ticket_id=arg:ticket_id).comments.#len == const:0"
+      }
+    ],
+    "close_ticket": [
+      {
+        "tool": "close_ticket",
+        "kind": "exists",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "eac4f2fec26f",
+        "text": "get_ticket(ticket_id=arg:ticket_id) exists"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "in_set",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "status",
+        "source": null,
+        "values": [
+          "closed"
+        ],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "fd30735339a2",
+        "text": "get_ticket(ticket_id=arg:ticket_id).status in ['closed']"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "resolution",
+        "source": "arg:resolution",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "d67ce34d5a4b",
+        "text": "get_ticket(ticket_id=arg:ticket_id).resolution == arg:resolution"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "ticket_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "b8800408a40b",
+        "text": "get_ticket(ticket_id=arg:ticket_id).ticket_id unchanged"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "b1bb2dc51f62",
+        "text": "get_ticket(ticket_id=arg:ticket_id).customer_id unchanged"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "subject",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "84dd78862fc8",
+        "text": "get_ticket(ticket_id=arg:ticket_id).subject unchanged"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "priority",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "50e740bdcdea",
+        "text": "get_ticket(ticket_id=arg:ticket_id).priority unchanged"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "assignee",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "a30713054699",
+        "text": "get_ticket(ticket_id=arg:ticket_id).assignee unchanged"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "49914f846c32",
+        "text": "get_ticket(ticket_id=arg:ticket_id).comments.#len unchanged"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "count_delta",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "tickets",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "feb6bb2ecd69",
+        "text": "\u0394 len(list_tickets()) == const:0"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": "arg:ticket_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "5fa166f90164",
+        "text": "list_tickets(): records other than arg:ticket_id unchanged"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "delta",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "e95d68aed075",
+        "text": "\u0394 get_ticket(ticket_id=arg:ticket_id).comments.#len == const:0"
+      }
+    ],
+    "create_ticket": [
+      {
+        "tool": "create_ticket",
+        "kind": "exists",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "27cca3317802",
+        "text": "get_ticket(ticket_id=result:ticket_id) exists"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": "arg:customer_id",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "c8687169f9be",
+        "text": "get_ticket(ticket_id=result:ticket_id).customer_id == arg:customer_id"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": "subject",
+        "source": "arg:subject",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "63267edc3adf",
+        "text": "get_ticket(ticket_id=result:ticket_id).subject == arg:subject"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": "priority",
+        "source": "arg:priority",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "ecaed85939db",
+        "text": "get_ticket(ticket_id=result:ticket_id).priority == arg:priority"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "count_delta",
+        "read_tool": "list_tickets",
+        "bind": [
+          [
+            "customer_id",
+            "arg:customer_id"
+          ]
+        ],
+        "path": null,
+        "source": "const:1",
+        "values": [],
+        "collection": "tickets",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "08ce30ada987",
+        "text": "\u0394 len(list_tickets(customer_id=arg:customer_id)) == const:1"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [
+          [
+            "customer_id",
+            "arg:customer_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "921078e9d290",
+        "text": "list_tickets(customer_id=arg:customer_id): records other than new ones unchanged"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "new_record_equals",
+        "read_tool": "list_tickets",
+        "bind": [
+          [
+            "customer_id",
+            "arg:customer_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": "arg:customer_id",
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "ae841e8c3114",
+        "text": "list_tickets(customer_id=arg:customer_id): new record .customer_id == arg:customer_id"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "new_record_equals",
+        "read_tool": "list_tickets",
+        "bind": [
+          [
+            "customer_id",
+            "arg:customer_id"
+          ]
+        ],
+        "path": "subject",
+        "source": "arg:subject",
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "5d6c4ba53ac7",
+        "text": "list_tickets(customer_id=arg:customer_id): new record .subject == arg:subject"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "new_record_equals",
+        "read_tool": "list_tickets",
+        "bind": [
+          [
+            "customer_id",
+            "arg:customer_id"
+          ]
+        ],
+        "path": "priority",
+        "source": "arg:priority",
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "0e7b26a600af",
+        "text": "list_tickets(customer_id=arg:customer_id): new record .priority == arg:priority"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "in_set",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": "status",
+        "source": null,
+        "values": [
+          "open"
+        ],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "270341782971",
+        "text": "get_ticket(ticket_id=result:ticket_id).status in ['open']"
+      }
+    ],
+    "update_ticket_status": [
+      {
+        "tool": "update_ticket_status",
+        "kind": "exists",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "33f1593763b6",
+        "text": "get_ticket(ticket_id=arg:ticket_id) exists"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "status",
+        "source": "arg:status",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "3a58f27469d6",
+        "text": "get_ticket(ticket_id=arg:ticket_id).status == arg:status"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "ticket_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "fe88965e572b",
+        "text": "get_ticket(ticket_id=arg:ticket_id).ticket_id unchanged"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "f919124e9edc",
+        "text": "get_ticket(ticket_id=arg:ticket_id).customer_id unchanged"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "subject",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "69e57ce979bf",
+        "text": "get_ticket(ticket_id=arg:ticket_id).subject unchanged"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "priority",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "392d4654ff26",
+        "text": "get_ticket(ticket_id=arg:ticket_id).priority unchanged"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "assignee",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "04bc43d22ce9",
+        "text": "get_ticket(ticket_id=arg:ticket_id).assignee unchanged"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "resolution",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "87df3a650e10",
+        "text": "get_ticket(ticket_id=arg:ticket_id).resolution unchanged"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "unchanged",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "84dddba1b818",
+        "text": "get_ticket(ticket_id=arg:ticket_id).comments.#len unchanged"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "count_delta",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "tickets",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "634c696cce65",
+        "text": "\u0394 len(list_tickets()) == const:0"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": "arg:ticket_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "b6ab30f27e4c",
+        "text": "list_tickets(): records other than arg:ticket_id unchanged"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "delta",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "d071fc9c6b61",
+        "text": "\u0394 get_ticket(ticket_id=arg:ticket_id).comments.#len == const:0"
+      }
+    ]
+  }
+}

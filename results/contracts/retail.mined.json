@@ -1,0 +1,1047 @@
+{
+  "meta": {
+    "min_support": 3,
+    "mined": true
+  },
+  "unverifiable": [
+    "send_customer_email"
+  ],
+  "checks": {
+    "cancel_order": [
+      {
+        "tool": "cancel_order",
+        "kind": "exists",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "5456af08835b",
+        "text": "get_order(order_id=arg:order_id) exists"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "in_set",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "status",
+        "source": null,
+        "values": [
+          "cancelled"
+        ],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "6fc8137c0f3b",
+        "text": "get_order(order_id=arg:order_id).status in ['cancelled']"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "cancel_reason",
+        "source": "arg:reason",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "da82d9d19e42",
+        "text": "get_order(order_id=arg:order_id).cancel_reason == arg:reason"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "order_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "856b73fb78a2",
+        "text": "get_order(order_id=arg:order_id).order_id unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "7a4482035dc1",
+        "text": "get_order(order_id=arg:order_id).customer_id unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "total",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "0c6afc53845d",
+        "text": "get_order(order_id=arg:order_id).total unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunded_total",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "a8d91f63359e",
+        "text": "get_order(order_id=arg:order_id).refunded_total unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "ad1445887afd",
+        "text": "get_order(order_id=arg:order_id).refunds.#len unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.street",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "4cc1e331983e",
+        "text": "get_order(order_id=arg:order_id).shipping_address.street unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.city",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "6e6d71d0667b",
+        "text": "get_order(order_id=arg:order_id).shipping_address.city unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.zip",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "337ffe694494",
+        "text": "get_order(order_id=arg:order_id).shipping_address.zip unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "items.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "48e0aebd8f11",
+        "text": "get_order(order_id=arg:order_id).items.#len unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "count_delta",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "orders",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "4ef6313da480",
+        "text": "\u0394 len(list_orders()) == const:0"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "others_unchanged",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "orders",
+        "id_field": "order_id",
+        "target": "arg:order_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "03200d653f84",
+        "text": "list_orders(): records other than arg:order_id unchanged"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "8599eb1fa696",
+        "text": "\u0394 get_order(order_id=arg:order_id).refunds.#len == const:0"
+      },
+      {
+        "tool": "cancel_order",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "items.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "7079682b58d2",
+        "text": "\u0394 get_order(order_id=arg:order_id).items.#len == const:0"
+      }
+    ],
+    "refund_order": [
+      {
+        "tool": "refund_order",
+        "kind": "exists",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "b1774126ce81",
+        "text": "get_order(order_id=arg:order_id) exists"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.#len",
+        "source": "const:1",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "8fb6e2efe9bc",
+        "text": "\u0394 get_order(order_id=arg:order_id).refunds.#len == const:1"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.-1.amount",
+        "source": "arg:amount",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "8ef2c3b90ff1",
+        "text": "get_order(order_id=arg:order_id).refunds.-1.amount == arg:amount"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.-1.reason",
+        "source": "arg:reason",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "79eb489eb53a",
+        "text": "get_order(order_id=arg:order_id).refunds.-1.reason == arg:reason"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "order_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "6c1ad2228e64",
+        "text": "get_order(order_id=arg:order_id).order_id unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "17ed4266137e",
+        "text": "get_order(order_id=arg:order_id).customer_id unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "total",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "beba1226bd8c",
+        "text": "get_order(order_id=arg:order_id).total unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.street",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "7406e066b8e6",
+        "text": "get_order(order_id=arg:order_id).shipping_address.street unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.city",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "7897d4b4557d",
+        "text": "get_order(order_id=arg:order_id).shipping_address.city unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.zip",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "ed75b7e97d26",
+        "text": "get_order(order_id=arg:order_id).shipping_address.zip unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "items.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "b544e7115986",
+        "text": "get_order(order_id=arg:order_id).items.#len unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "count_delta",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "orders",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "cfd25e529434",
+        "text": "\u0394 len(list_orders()) == const:0"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "others_unchanged",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "orders",
+        "id_field": "order_id",
+        "target": "arg:order_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "bdceedad4caf",
+        "text": "list_orders(): records other than arg:order_id unchanged"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunded_total",
+        "source": "arg:amount",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "c300a900f3ce",
+        "text": "\u0394 get_order(order_id=arg:order_id).refunded_total == arg:amount"
+      },
+      {
+        "tool": "refund_order",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "items.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "d2f7d76fff14",
+        "text": "\u0394 get_order(order_id=arg:order_id).items.#len == const:0"
+      }
+    ],
+    "update_shipping_address": [
+      {
+        "tool": "update_shipping_address",
+        "kind": "exists",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "e092f437a60c",
+        "text": "get_order(order_id=arg:order_id) exists"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.street",
+        "source": "arg:street",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "784dfd62ce22",
+        "text": "get_order(order_id=arg:order_id).shipping_address.street == arg:street"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.city",
+        "source": "arg:city",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "88ff62c699ef",
+        "text": "get_order(order_id=arg:order_id).shipping_address.city == arg:city"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "equals",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "shipping_address.zip",
+        "source": "arg:zip",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "0dea7cb7ab13",
+        "text": "get_order(order_id=arg:order_id).shipping_address.zip == arg:zip"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "order_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "b3c529d62bd8",
+        "text": "get_order(order_id=arg:order_id).order_id unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "1dfaadfc1ee9",
+        "text": "get_order(order_id=arg:order_id).customer_id unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "status",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "572620724358",
+        "text": "get_order(order_id=arg:order_id).status unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "total",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "967b4fd0711c",
+        "text": "get_order(order_id=arg:order_id).total unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunded_total",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "1ccbf02d1038",
+        "text": "get_order(order_id=arg:order_id).refunded_total unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "8143f56660d0",
+        "text": "get_order(order_id=arg:order_id).refunds.#len unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "cancel_reason",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "062b6083bbbe",
+        "text": "get_order(order_id=arg:order_id).cancel_reason unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "unchanged",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "items.#len",
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "589953829718",
+        "text": "get_order(order_id=arg:order_id).items.#len unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "count_delta",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": "const:0",
+        "values": [],
+        "collection": "orders",
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "count",
+        "id": "438b09214932",
+        "text": "\u0394 len(list_orders()) == const:0"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "others_unchanged",
+        "read_tool": "list_orders",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "orders",
+        "id_field": "order_id",
+        "target": "arg:order_id",
+        "origin": "heuristic",
+        "note": "",
+        "category": "frame",
+        "id": "e4cb266a30b3",
+        "text": "list_orders(): records other than arg:order_id unchanged"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "in_set",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "status",
+        "source": null,
+        "values": [
+          "pending"
+        ],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "3cbaf7bbe51e",
+        "text": "get_order(order_id=arg:order_id).status in ['pending']"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "refunds.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "e71c0cfe2974",
+        "text": "\u0394 get_order(order_id=arg:order_id).refunds.#len == const:0"
+      },
+      {
+        "tool": "update_shipping_address",
+        "kind": "delta",
+        "read_tool": "get_order",
+        "bind": [
+          [
+            "order_id",
+            "arg:order_id"
+          ]
+        ],
+        "path": "items.#len",
+        "source": "const:0",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "heuristic",
+        "note": "",
+        "category": "target",
+        "id": "de2b8d43c790",
+        "text": "\u0394 get_order(order_id=arg:order_id).items.#len == const:0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "meta": {
+    "origin": "hand"
+  },
+  "unverifiable": [],
+  "checks": {
+    "add_comment": [
+      {
+        "tool": "add_comment",
+        "kind": "delta",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.#len",
+        "source": "const:1",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "fc302dcef8bb",
+        "text": "\u0394 get_ticket(ticket_id=arg:ticket_id).comments.#len == const:1"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "comments.-1.body",
+        "source": "arg:body",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "972c3e17c119",
+        "text": "get_ticket(ticket_id=arg:ticket_id).comments.-1.body == arg:body"
+      },
+      {
+        "tool": "add_comment",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": "arg:ticket_id",
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "af3523811bd0",
+        "text": "list_tickets(): records other than arg:ticket_id unchanged"
+      }
+    ],
+    "assign_ticket": [
+      {
+        "tool": "assign_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "assignee",
+        "source": "arg:assignee",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "4d66c716cfaa",
+        "text": "get_ticket(ticket_id=arg:ticket_id).assignee == arg:assignee"
+      },
+      {
+        "tool": "assign_ticket",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": "arg:ticket_id",
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "616d65b69a04",
+        "text": "list_tickets(): records other than arg:ticket_id unchanged"
+      }
+    ],
+    "close_ticket": [
+      {
+        "tool": "close_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "status",
+        "source": "const:\"closed\"",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "5789bc918755",
+        "text": "get_ticket(ticket_id=arg:ticket_id).status == const:\"closed\""
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "resolution",
+        "source": "arg:resolution",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "d67ce34d5a4b",
+        "text": "get_ticket(ticket_id=arg:ticket_id).resolution == arg:resolution"
+      },
+      {
+        "tool": "close_ticket",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": "arg:ticket_id",
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "5fa166f90164",
+        "text": "list_tickets(): records other than arg:ticket_id unchanged"
+      }
+    ],
+    "create_ticket": [
+      {
+        "tool": "create_ticket",
+        "kind": "exists",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "27cca3317802",
+        "text": "get_ticket(ticket_id=result:ticket_id) exists"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": "customer_id",
+        "source": "arg:customer_id",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "c8687169f9be",
+        "text": "get_ticket(ticket_id=result:ticket_id).customer_id == arg:customer_id"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": "subject",
+        "source": "arg:subject",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "63267edc3adf",
+        "text": "get_ticket(ticket_id=result:ticket_id).subject == arg:subject"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": "priority",
+        "source": "arg:priority",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "ecaed85939db",
+        "text": "get_ticket(ticket_id=result:ticket_id).priority == arg:priority"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "result:ticket_id"
+          ]
+        ],
+        "path": "status",
+        "source": "const:\"open\"",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "0de5d9072e0f",
+        "text": "get_ticket(ticket_id=result:ticket_id).status == const:\"open\""
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "count_delta",
+        "read_tool": "list_tickets",
+        "bind": [
+          [
+            "customer_id",
+            "arg:customer_id"
+          ]
+        ],
+        "path": null,
+        "source": "const:1",
+        "values": [],
+        "collection": "tickets",
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "count",
+        "id": "08ce30ada987",
+        "text": "\u0394 len(list_tickets(customer_id=arg:customer_id)) == const:1"
+      },
+      {
+        "tool": "create_ticket",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [
+          [
+            "customer_id",
+            "arg:customer_id"
+          ]
+        ],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "921078e9d290",
+        "text": "list_tickets(customer_id=arg:customer_id): records other than new ones unchanged"
+      }
+    ],
+    "update_ticket_status": [
+      {
+        "tool": "update_ticket_status",
+        "kind": "equals",
+        "read_tool": "get_ticket",
+        "bind": [
+          [
+            "ticket_id",
+            "arg:ticket_id"
+          ]
+        ],
+        "path": "status",
+        "source": "arg:status",
+        "values": [],
+        "collection": null,
+        "id_field": null,
+        "target": null,
+        "origin": "hand",
+        "note": "",
+        "category": "target",
+        "id": "3a58f27469d6",
+        "text": "get_ticket(ticket_id=arg:ticket_id).status == arg:status"
+      },
+      {
+        "tool": "update_ticket_status",
+        "kind": "others_unchanged",
+        "read_tool": "list_tickets",
+        "bind": [],
+        "path": null,
+        "source": null,
+        "values": [],
+        "collection": "tickets",
+        "id_field": "ticket_id",
+        "target": "arg:ticket_id",
+        "origin": "hand",
+        "note": "",
+        "category": "frame",
+        "id": "b6ab30f27e4c",
+        "text": "list_tickets(): records other than arg:ticket_id unchanged"
+      }
+    ]
+  }
+}
