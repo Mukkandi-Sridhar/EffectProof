@@ -25,7 +25,7 @@ langchain = ["langchain-core>=0.3"]
 dev = ["pytest>=8", "ruff>=0.5"]
 
 [project.urls]
-Homepage = "https://github.com/Mukkandi-Sridhar/effectproof"
+Homepage = "https://github.com/Mukkandi-Sridhar/EffectProof"
 
 [project.scripts]
 effectproof = "effectproof.cli:main"
