@@ -1,6 +1,8 @@
-# EffectProof
+# EffectProof: auto-generated side-effect verification for LLM agents
 
-**Checks that write themselves, so an agent can't say "refund issued" when no refund happened.**
+**Auto-generated write verifiers for LLM agents.** EffectProof proves that a tool's side effects really happened before an agent reports "done". It stops false success and duplicate writes, and comes with LangChain and MCP adapters.
+
+Checks that write themselves, so an agent can't say "refund issued" when no refund happened.
 
 EffectProof reads each write tool's spec (function definition, MCP `tools/list`, or OpenAPI), drafts read-back checks for it, keeps only the checks that hold on clean runs, and then uses them live: after every write it reads the system back, and before the agent's final report it turns every unproven "done" into "failed" or "needs a person".
 

@@ -5,13 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "effectproof"
 version = "0.1.0"
-description = "Auto-generated write-effect verifiers for AI agents: prove a tool call really changed the system before the agent says 'done'."
+description = "Auto-generated write verifiers for LLM agents. Proves tool side effects really happened before an agent reports 'done'. Stops false success and duplicate writes."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Mukkandi Sridhar" }]
 requires-python = ">=3.10"
 dependencies = []
-keywords = ["agents", "llm", "verification", "tool-use", "reliability", "mcp", "langgraph"]
+keywords = ["llm-agents", "agentic-ai", "ai-agents", "agent-reliability", "agent-evaluation", "guardrails",
+            "tool-use", "function-calling", "verification", "runtime-verification", "postconditions",
+            "hallucination-detection", "langchain", "mcp", "model-context-protocol"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",
